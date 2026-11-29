@@ -3,389 +3,519 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-
-  <title>Yusuf Aiva Yuki — Cloud Engineering Portfolio</title>
-  <meta name="description" content="Portfolio of Yusuf Aiva Yuki, an S1 Computer Engineering student at Telkom University interested in cloud engineering, virtualization, networking, and home automation.">
+  <meta name="color-scheme" content="dark light">
+  <title>Yusuf Aiva Yuki — homelab, networking, embedded</title>
+  <meta name="description" content="Teknik Komputer student at Telkom University. I run a Proxmox homelab, a hardened OpenWrt network, and small services my household actually uses — every claim backed by a command.">
   <meta name="author" content="Yusuf Aiva Yuki">
-  <meta name="theme-color" content="#0b0f14">
+  <meta name="theme-color" content="#080b0f">
+  <link rel="canonical" href="https://yukisan.tech/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Yusuf Aiva Yuki — Cloud Engineering Enthusiast">
-  <meta property="og:description" content="Home lab, OpenWrt networking, Frigate NVR, ESPHome automation, and hardware projects from an S1 Computer Engineering student at Telkom University.">
-  <meta property="og:site_name" content="Yusuf Aiva Yuki — Portfolio">
+  <meta property="og:title" content="Yusuf Aiva Yuki — homelab, networking, embedded">
+  <meta property="og:description" content="One Proxmox node, ten guests, two cameras, and services the house depends on. Self-taught infrastructure with the receipts.">
+  <meta property="og:url" content="https://yukisan.tech/">
+  <meta property="og:site_name" content="yukisan.tech">
+  <meta name="twitter:card" content="summary">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M9 11l4 5-4 5M17 21h6' fill='none' stroke='%237ee787' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <script src="script.js"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yusuf Aiva Yuki",
+    "url": "https://yukisan.tech/",
+    "email": "mailto:yusufyuki03@gmail.com",
+    "jobTitle": "Computer Engineering student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Telkom University" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Bandung", "addressCountry": "ID" },
+    "sameAs": [
+      "https://github.com/yesyuki",
+      "https://linkedin.com/in/yusufaivayuki"
+    ],
+    "knowsAbout": ["Linux", "Proxmox VE", "OpenWrt", "Home Assistant", "ESPHome", "Frigate", "Python", "systemd"]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap site-header__inner">
-      <a class="brand" href="#top" aria-label="Yusuf Aiva Yuki — back to top">
-        <span class="brand__prompt" aria-hidden="true">~/</span><span class="brand__name">portfolio</span><span class="brand__cursor" aria-hidden="true">_</span>
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a class="brand" href="#top" aria-label="Yusuf Aiva Yuki — top of page">
+        <span class="brand__prompt" aria-hidden="true">yuki@homelab</span><span class="brand__path">:~$</span><span class="brand__cursor" aria-hidden="true"></span>
       </a>
-
-      <nav class="site-nav" aria-label="Primary">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <nav class="nav" aria-label="Sections">
+        <a href="#about"><span aria-hidden="true">~/</span>about</a>
+        <a href="#services"><span aria-hidden="true">~/</span>services</a>
+        <a href="#guests"><span aria-hidden="true">~/</span>guests</a>
+        <a href="#hardware"><span aria-hidden="true">~/</span>hardware</a>
+        <a href="#notes"><span aria-hidden="true">~/</span>notes</a>
+        <a href="#contact"><span aria-hidden="true">~/</span>contact</a>
       </nav>
-
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">
-        <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-        </svg>
-        <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
-        </svg>
+      <button class="theme" id="theme" type="button" aria-label="Toggle colour theme, currently dark">
+        <span class="theme__key" aria-hidden="true">theme</span>
+        <span class="theme__value" id="theme-value">dark</span>
       </button>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <!-- ── hero ─────────────────────────────────────────────────────────── -->
+    <section class="hero" id="top">
       <div class="wrap hero__grid">
         <div class="hero__copy">
           <p class="eyebrow"><span class="eyebrow__sign" aria-hidden="true">$</span> whoami</p>
-          <h1 id="hero-title">Yusuf Aiva Yuki</h1>
-
-          <p class="hero__headline">
-            Cloud Engineering Enthusiast
-            <span class="hero__sep" aria-hidden="true">|</span>
-            Active S1 Computer Engineering Student at Telkom University
-            <span class="hero__sep" aria-hidden="true">|</span>
-            Passionate about Virtualization, Networking &amp; Home Automation
+          <h1>Yusuf<br>Aiva Yuki</h1>
+          <p class="hero__lead">
+            Computer engineering student in Bandung who runs the infrastructure he learns on:
+            one Proxmox node, ten guests, a hardened router, and small services people in this
+            house actually use.
           </p>
-
-          <p class="hero__goal"><span class="hero__goal-label" aria-hidden="true">//</span> Goal: build a career as a cloud engineer, focused on infrastructure, networking, and automation.</p>
+          <p class="hero__sub">
+            Everything below is deployed. Most of it broke at least once, and the interesting part
+            is what the failure taught me.
+          </p>
 
           <div class="hero__actions">
-            <a class="btn btn--ghost" href="https://github.com/yesyuki/" target="_blank" rel="noopener noreferrer">GitHub →</a>
-            <a class="btn btn--ghost" href="https://linkedin.com/in/yusufaivayuki/" target="_blank" rel="noopener noreferrer">LinkedIn →</a>
-            <a class="btn btn--primary" href="#contact">Contact <span aria-hidden="true">→</span></a>
+            <a class="btn btn--primary" href="#services">open ~/services</a>
+            <a class="btn" href="https://github.com/yesyuki" target="_blank" rel="noopener noreferrer">github ↗</a>
           </div>
 
-          <p class="hero__meta">
-            <span>S1 Computer Engineering</span>
-            <span class="dot" aria-hidden="true">·</span>
-            <span>Telkom University</span>
-            <span class="dot" aria-hidden="true">·</span>
-            <span>[2026 - present]</span>
-          </p>
+          <dl class="facts">
+            <div><dt>role</dt><dd>S1 Teknik Komputer</dd></div>
+            <div><dt>where</dt><dd>Telkom University</dd></div>
+            <div><dt>how</dt><dd>self-taught</dd></div>
+          </dl>
         </div>
 
-        <aside class="terminal" aria-label="Home lab stack">
-          <div class="terminal__bar" aria-hidden="true">
-            <span class="terminal__dot"></span>
-            <span class="terminal__dot"></span>
-            <span class="terminal__dot"></span>
-            <span class="terminal__title">~/home-lab</span>
+        <aside class="win win--fetch" aria-label="System summary">
+          <div class="win__bar" aria-hidden="true">
+            <span class="win__dot"></span><span class="win__dot"></span><span class="win__dot"></span>
+            <span class="win__title">~/homelab</span>
           </div>
-          <pre class="terminal__body"><code><span class="t-prompt">$</span> stack --list
-<span class="t-key">proxmox</span>   virtualization
-<span class="t-key">openwrt</span>   home networking
-<span class="t-key">frigate</span>   NVR + detection
-<span class="t-key">esphome</span>   YAML device configs
-<span class="t-key">ifttt</span>     remote light switch
-<span class="t-key">speaker</span>   DIY Bluetooth build
-<span class="t-prompt">$</span> <span class="t-cursor" aria-hidden="true">_</span></code></pre>
+          <div class="win__body">
+            <pre class="tree" aria-label="Guest list on pve-01"><span class="g">pve-01</span>
+|- <span class="n">100</span> home-assistant
+|- <span class="n">101</span> frigate
+|- <span class="n">102</span> immich
+|- <span class="n">103</span> nginx-proxy-manager
+|- <span class="n">104</span> pixelfed
+`- <span class="d">+5 more</span></pre>
+            <dl class="kv">
+              <div><dt>os</dt><dd>Proxmox VE · Debian</dd></div>
+              <div><dt>shape</dt><dd>1 node · 10 guests · 2 cams</dd></div>
+              <div><dt>locale</dt><dd>Jakarta / Bandung</dd></div>
+              <div><dt>now</dt><dd>Kotoba — a JP-subtitle reader</dd></div>
+            </dl>
+          </div>
         </aside>
       </div>
-    </section>
 
-    <!-- About -->
-    <section class="section" id="about" aria-labelledby="about-title">
+      <!-- console -->
       <div class="wrap">
-        <div class="section__head reveal">
-          <span class="section__index" aria-hidden="true">01</span>
-          <div>
-            <h2 id="about-title">About</h2>
-            <p class="section__lead">Where the interest started, and where it is going.</p>
+        <div class="win win--console" id="console">
+          <div class="win__bar" aria-hidden="true">
+            <span class="win__dot"></span><span class="win__dot"></span><span class="win__dot"></span>
+            <span class="win__title">yuki@site — bash</span>
           </div>
-        </div>
-
-        <div class="about__grid">
-          <div class="about__body reveal">
-            <p>I'm passionate about cloud engineering and how technology can make systems more reliable, automated, and accessible. My interest started at home, where I built my own home lab. Through these projects I learned to troubleshoot independently, read documentation, and keep experimenting until things work. I'm currently strengthening my foundation in Linux and exploring [DOCKER / AWS / GCP]. My goal is to build a career as a cloud engineer.</p>
-          </div>
-
-          <aside class="focus-card reveal" aria-labelledby="focus-title">
-            <h3 class="focus-card__title" id="focus-title"><span aria-hidden="true">// </span>focus</h3>
-            <ul class="focus-list">
-              <li>Infrastructure</li>
-              <li>Networking</li>
-              <li>Automation</li>
-            </ul>
-            <p class="focus-card__note">Working toward a career as a cloud engineer.</p>
-          </aside>
+          <pre class="console__out" id="out" aria-live="polite"># not a real shell. this page ships a small command reader:
+# ls · cat &lt;name&gt; · whoami · stack · theme &lt;dark|light&gt; · clear</pre>
+          <form class="console__form" id="console-form" autocomplete="off">
+            <label class="sr-only" for="cmd">Enter a command</label>
+            <span class="console__prompt" aria-hidden="true">yuki@site:~$</span>
+            <input class="console__input" id="cmd" name="cmd" type="text"
+                   placeholder="type help" spellcheck="false" autocapitalize="off" autocorrect="off">
+            <button class="console__run" type="submit">run</button>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
+    <!-- ── about ────────────────────────────────────────────────────────── -->
+    <section class="sec" id="about" aria-labelledby="about-h">
       <div class="wrap">
-        <div class="section__head reveal">
-          <span class="section__index" aria-hidden="true">02</span>
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">01</span>
           <div>
-            <h2 id="skills-title">Skills</h2>
-            <p class="section__lead">Self-assessed levels, built from hands-on projects.</p>
+            <h2 id="about-h">about</h2>
+            <p class="sec__lead">Where the interest started, and what I do with it now.</p>
           </div>
         </div>
 
-        <div class="skills__grid">
-          <section class="skill-group reveal" aria-labelledby="skill-systems">
-            <h3 id="skill-systems">Systems</h3>
-            <ul class="skill-list">
-              <li class="skill">
-                <div class="skill__top">
-                  <span class="skill__name">Linux basics</span>
-                  <span class="badge badge--beginner">Beginner</span>
-                </div>
-                <p class="skill__detail">terminal, permissions, SSH</p>
-              </li>
-              <li class="skill">
-                <div class="skill__top">
-                  <span class="skill__name">Frigate</span>
-                  <span class="badge badge--mid">Beginner–Intermediate</span>
-                </div>
-                <p class="skill__detail">home NVR with object detection</p>
-              </li>
-            </ul>
-          </section>
-
-          <section class="skill-group reveal" aria-labelledby="skill-networking">
-            <h3 id="skill-networking">Networking</h3>
-            <ul class="skill-list">
-              <li class="skill">
-                <div class="skill__top">
-                  <span class="skill__name">OpenWrt</span>
-                  <span class="badge badge--mid">Beginner–Intermediate</span>
-                </div>
-                <p class="skill__detail">home network and device connectivity</p>
-              </li>
-            </ul>
-          </section>
-
-          <section class="skill-group reveal" aria-labelledby="skill-virtualization">
-            <h3 id="skill-virtualization">Virtualization</h3>
-            <ul class="skill-list">
-              <li class="skill">
-                <div class="skill__top">
-                  <span class="skill__name">Proxmox</span>
-                  <span class="badge badge--mid">Beginner–Intermediate</span>
-                </div>
-                <p class="skill__detail">virtualization and self-hosted services</p>
-              </li>
-            </ul>
-          </section>
-
-          <section class="skill-group reveal" aria-labelledby="skill-iot">
-            <h3 id="skill-iot">IoT &amp; Automation</h3>
-            <ul class="skill-list">
-              <li class="skill">
-                <div class="skill__top">
-                  <span class="skill__name">ESPHome</span>
-                  <span class="badge badge--intermediate">Intermediate</span>
-                </div>
-                <p class="skill__detail">YAML device configuration</p>
-              </li>
-              <li class="skill">
-                <div class="skill__top">
-                  <span class="skill__name">IFTTT</span>
-                  <span class="badge badge--beginner">Beginner</span>
-                </div>
-                <p class="skill__detail">remote light switch automation</p>
-              </li>
-            </ul>
-          </section>
-
-          <section class="skill-group reveal" aria-labelledby="skill-hardware">
-            <h3 id="skill-hardware">Hardware</h3>
-            <ul class="skill-list">
-              <li class="skill">
-                <div class="skill__top">
-                  <span class="skill__name">Basic electronics</span>
-                  <span class="badge badge--beginner">Beginner</span>
-                </div>
-                <p class="skill__detail">DIY audio hardware</p>
-              </li>
-            </ul>
-          </section>
-        </div>
-
-        <div class="learning reveal">
-          <h3 class="learning__title"><span class="learning__sign" aria-hidden="true">$</span> Currently learning</h3>
-          <ul class="tags">
-            <li class="tag tag--learning">[DOCKER, AWS/GCP]</li>
-          </ul>
+        <div class="prose">
+          <p>
+            I learned computers by breaking the ones at home and having to fix them. That turned
+            into a lab: a Proxmox host where the media server, photos, cameras and home automation
+            all live, on a network I configured and can explain line by line.
+          </p>
+          <p>
+            I like the part after the tutorial ends — a service that stays up for months, a router
+            rule that actually blocks the thing it claims to block, a sensor that reports a real
+            slope instead of a clean demo. So I test claims instead of trusting them, including my
+            own: if I say a system is locked down, I want a command whose output proves it.
+          </p>
+          <p>
+            This page is the short version. The long version, with the incidents and the numbers,
+            lives in my write-ups:
+            <a href="https://github.com/yesyuki/homelab" target="_blank" rel="noopener noreferrer">github.com/yesyuki/homelab</a>.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
+    <!-- ── services ─────────────────────────────────────────────────────── -->
+    <section class="sec" id="services" aria-labelledby="services-h">
       <div class="wrap">
-        <div class="section__head reveal">
-          <span class="section__index" aria-hidden="true">03</span>
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">02</span>
           <div>
-            <h2 id="projects-title">Projects</h2>
-            <p class="section__lead">Hands-on projects from my home lab and home network.</p>
+            <h2 id="services-h">services</h2>
+            <p class="sec__lead">What runs as a user unit on the always-on box. Expand a row for the decisions.</p>
           </div>
         </div>
 
-        <div class="projects__grid">
-          <article class="card project reveal">
-            <div class="project__head">
-              <span class="project__num" aria-hidden="true">01</span>
-              <h3 class="project__title">Home Lab</h3>
+        <div class="svc-list">
+          <details class="svc" id="portal" data-name="portal">
+            <summary>
+              <span class="svc__state" data-state="active"><span class="dot" aria-hidden="true"></span>active</span>
+              <span class="svc__unit">portal.service</span>
+              <span class="svc__what">one page that answers “is everything up?”</span>
+              <span class="svc__stack">python 3.13 stdlib · systemd --user</span>
+            </summary>
+            <div class="svc__body">
+              <div>
+                <h3>the problem</h3>
+                <p>
+                  Six web UIs to answer one question. Proxmox, Home Assistant, Frigate, the media
+                  server — each with its own login and its own idea of “healthy”.
+                </p>
+                <h3>the shape</h3>
+                <p>
+                  A server-rendered dashboard: one tile per service, a TCP connect to
+                  <code>host:port</code>, a thread pool probing everything in parallel with a 1.5 s
+                  timeout, a 15 s cache and in-flight coalescing so ten open tabs cost one round of
+                  checks. Proxmox and Home Assistant data is read server-side, so their tokens never
+                  touch the browser.
+                </p>
+              </div>
+              <div>
+                <h3>decisions</h3>
+                <ul>
+                  <li><b>Stdlib only.</b> No pip, no CDN, no npm. The page fully renders with the
+                    internet down, which is when a status page matters most.</li>
+                  <li><b>TCP, not HTTP.</b> A proxy answering 200 is not the app being alive.</li>
+                  <li><b>User unit.</b> No root, no container tax for something that only reads APIs.</li>
+                </ul>
+                <p class="svc__meta">~1,050 lines of Python · 15 services · private repo, available on request</p>
+              </div>
             </div>
-            <p class="project__desc">My home lab is built on Proxmox, which I use for virtualization and self-hosted services. It is one of the places where I learned to troubleshoot independently, read documentation, and keep experimenting until things work.</p>
-            <ul class="tags" aria-label="Technologies used in Home Lab">
-              <li class="tag">Proxmox</li>
-              <li class="tag">Virtualization</li>
-              <li class="tag">Self-hosted</li>
-            </ul>
-            <p class="project__todo">[ADD: what I configured / what I learned]</p>
-          </article>
+          </details>
 
-          <article class="card project reveal">
-            <div class="project__head">
-              <span class="project__num" aria-hidden="true">02</span>
-              <h3 class="project__title">Home Network</h3>
+          <details class="svc" id="stockroom" data-name="stockroom">
+            <summary>
+              <span class="svc__state" data-state="active"><span class="dot" aria-hidden="true"></span>active</span>
+              <span class="svc__unit">stockroom.service</span>
+              <span class="svc__what">stock in/out with an audit trail that means something</span>
+              <span class="svc__stack">flask · sqlite · qrcode · openpyxl</span>
+            </summary>
+            <div class="svc__body">
+              <div>
+                <h3>the problem</h3>
+                <p>
+                  A real shelf, two people, one spreadsheet. The sheet breaks the moment both write to
+                  it, and it never says who moved what.
+                </p>
+                <h3>the shape</h3>
+                <p>
+                  Flask + SQLite, about a thousand lines and ten templates. Scan a QR label, type the
+                  quantity, press Enter. Every movement carries the signed-in user, so the history is
+                  attributable by construction.
+                </p>
+              </div>
+              <div>
+                <h3>decisions</h3>
+                <ul>
+                  <li><b>Shared logins are refused,</b> not discouraged — a single account makes the
+                    audit trail decorative.</li>
+                  <li><b>SQLite on purpose.</b> One writer, a few thousand rows, one box: the file is
+                    the backup. Postgres would have been a status symbol.</li>
+                  <li><b>Exports are a feature.</b> Excel snapshot and full log, because the people
+                    who use this trust spreadsheets.</li>
+                  <li><b>QR is 2D.</b> A 1D laser scanner will not read it; that is written down
+                    instead of discovered at the shelf.</li>
+                </ul>
+                <p class="svc__meta">tests for the transaction paths · private repo, available on request</p>
+              </div>
             </div>
-            <p class="project__desc">OpenWrt is configured for my home network and device connectivity. This is where I work with networking directly: configuring OpenWrt and checking that connected devices can reach what they need.</p>
-            <ul class="tags" aria-label="Technologies used in Home Network">
-              <li class="tag">OpenWrt</li>
-              <li class="tag">Networking</li>
-            </ul>
-            <p class="project__todo">[ADD: what I configured / what I learned]</p>
-          </article>
+          </details>
 
-          <article class="card project reveal">
-            <div class="project__head">
-              <span class="project__num" aria-hidden="true">03</span>
-              <h3 class="project__title">CCTV NVR</h3>
+          <details class="svc" id="kotoba" data-name="kotoba">
+            <summary>
+              <span class="svc__state" data-state="wip"><span class="dot" aria-hidden="true"></span>building</span>
+              <span class="svc__unit">kotoba.service</span>
+              <span class="svc__what">Japanese subtitles, split per word, while the episode plays</span>
+              <span class="svc__stack">python · jmdict sqlite · tokenizer</span>
+            </summary>
+            <div class="svc__body">
+              <div>
+                <h3>the problem</h3>
+                <p>
+                  Watching anime with Japanese subtitles means pausing, typing a word into a
+                  dictionary, and losing the scene. The lookup should happen where the word is.
+                </p>
+                <h3>the shape</h3>
+                <p>
+                  A local player that tokenises each subtitle line, looks the tokens up in an offline
+                  JMdict database, and shows reading and gloss underneath the subtitle as it plays.
+                </p>
+              </div>
+              <div>
+                <h3>state</h3>
+                <ul>
+                  <li>Player, caching and per-line alignment work.</li>
+                  <li>Dictionary lookup works offline; no account, no API key.</li>
+                  <li>Next: review queue for the words I actually had to look up.</li>
+                </ul>
+                <p class="svc__meta">the reason I got serious about Japanese · in progress</p>
+              </div>
             </div>
-            <p class="project__desc">Frigate is my home NVR, with object detection enabled on the camera streams. I use it to understand how recording, detection, and a self-hosted service fit together.</p>
-            <ul class="tags" aria-label="Technologies used in CCTV NVR">
-              <li class="tag">Frigate</li>
-              <li class="tag">NVR</li>
-              <li class="tag">Object detection</li>
-            </ul>
-            <p class="project__todo">[ADD: what I configured / what I learned]</p>
-          </article>
+          </details>
+        </div>
 
-          <article class="card project reveal">
-            <div class="project__head">
-              <span class="project__num" aria-hidden="true">04</span>
-              <h3 class="project__title">Smart Home Integration</h3>
-            </div>
-            <p class="project__desc">Devices from multiple brands are unified through ESPHome, using YAML configuration files. I write the YAML that defines each device's behavior, so the setup stays readable and repeatable.</p>
-            <ul class="tags" aria-label="Technologies used in Smart Home Integration">
-              <li class="tag">ESPHome</li>
-              <li class="tag">YAML</li>
-              <li class="tag">Smart home</li>
-            </ul>
-            <p class="project__todo">[ADD: what I configured / what I learned]</p>
-          </article>
+        <p class="aside">
+          There are more units than this — backup timers, a dashboard, a weekly budget ledger. These
+          are the three worth explaining.
+        </p>
+      </div>
+    </section>
 
-          <article class="card project reveal">
-            <div class="project__head">
-              <span class="project__num" aria-hidden="true">05</span>
-              <h3 class="project__title">Remote Light Switch</h3>
-            </div>
-            <p class="project__desc">A remote-controlled light switch built using IFTTT. The project explores how a simple automation can control a light switch remotely.</p>
-            <ul class="tags" aria-label="Technologies used in Remote Light Switch">
-              <li class="tag">IFTTT</li>
-              <li class="tag">Automation</li>
-            </ul>
-            <p class="project__todo">[ADD: what I configured / what I learned]</p>
-          </article>
+    <!-- ── guests ───────────────────────────────────────────────────────── -->
+    <section class="sec" id="guests" aria-labelledby="guests-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">03</span>
+          <div>
+            <h2 id="guests-h">guests</h2>
+            <p class="sec__lead">One Proxmox node, ten guests. The ones that do real work:</p>
+          </div>
+        </div>
 
-          <article class="card project reveal">
-            <div class="project__head">
-              <span class="project__num" aria-hidden="true">06</span>
-              <h3 class="project__title">DIY Bluetooth Speaker</h3>
-            </div>
-            <p class="project__desc">A DIY Bluetooth speaker built from a used car speaker, an amplifier, and a Bluetooth MP3 module. The build is a hands-on exercise in basic electronics and in reusing an existing part.</p>
-            <ul class="tags" aria-label="Technologies used in DIY Bluetooth Speaker">
-              <li class="tag">Bluetooth</li>
-              <li class="tag">Amplifier</li>
-              <li class="tag">Basic electronics</li>
-            </ul>
-            <p class="project__todo">[ADD: what I configured / what I learned]</p>
-          </article>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <caption class="sr-only">Virtual machines and containers on the Proxmox node</caption>
+            <thead>
+              <tr><th scope="col">id</th><th scope="col">guest</th><th scope="col">what it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>100</td><td>home-assistant</td><td>OS VM — two ACs, two cameras, per-person dashboards</td></tr>
+              <tr><td>101</td><td>frigate</td><td>NVR — 30 days continuous, 2 cams, CPU detection by choice</td></tr>
+              <tr><td>102</td><td>immich</td><td>photo library, phone uploads, no cloud</td></tr>
+              <tr><td>103</td><td>nginx-proxy-manager</td><td>one place for hostnames and certificates</td></tr>
+              <tr><td>104</td><td>pixelfed</td><td>self-hosted photo feed</td></tr>
+              <tr><td>105</td><td>bookorbit</td><td>book and document shelf</td></tr>
+              <tr><td>106</td><td>myspeed</td><td>internet speed history — to argue with the ISP with data</td></tr>
+              <tr><td>107</td><td>pufferpanel</td><td>game server control</td></tr>
+              <tr><td>108</td><td>media</td><td>the household’s films and series</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="twocol">
+          <div class="card">
+            <h3>frigate: what the cameras taught me</h3>
+            <p>
+              Two cheap IP cameras, 30 days of continuous recording, 14 days of motion retention,
+              detection clips with 5 s pre- and post-capture. CPU detection on purpose — two
+              low-frame-rate cameras fit, so no Coral to buy and no GPU to pass through.
+            </p>
+            <p class="card__meta">the auth story is in <a href="#notes">notes</a></p>
+          </div>
+          <div class="card">
+            <h3>home assistant: the control plane</h3>
+            <p>
+              An ESP32 bridge for the bedroom AC, a Tuya unit in my parents’ room, cameras as
+              entities, MQTT for events, and one dashboard per person. Users are provisioned over
+              the WebSocket API instead of clicking, passwords are generated and handed over as
+              “change this first”.
+            </p>
+            <p class="card__meta">plus the permission model Home Assistant does not have</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+    <!-- ── hardware / field ─────────────────────────────────────────────── -->
+    <section class="sec" id="hardware" aria-labelledby="hardware-h">
       <div class="wrap">
-        <div class="section__head reveal">
-          <span class="section__index" aria-hidden="true">04</span>
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">04</span>
           <div>
-            <h2 id="contact-title">Contact</h2>
-            <p class="section__lead">Reach me through any of these channels.</p>
+            <h2 id="hardware-h">hardware</h2>
+            <p class="sec__lead">Things with a power budget instead of a config file.</p>
           </div>
         </div>
 
-        <div class="contact__grid">
-          <div class="contact__intro reveal">
-            <p>Open to conversations about cloud engineering, networking, and home lab projects.</p>
-          </div>
+        <div class="cards">
+          <article class="card card--wide">
+            <p class="card__kicker">course project · five-person team · budget under Rp1 M</p>
+            <h3>LandSlide Alert Unit</h3>
+            <p>
+              A three-level warning unit for a road cutting on the Sungai Landia provincial road in
+              Agam, West Sumatra, where an afterslide once stopped the excavator clearing the first
+              one. ESP32, two soil-moisture probes, an MPU6050 for tilt and vibration, a rain sensor,
+              a latched alarm that only staff can reset.
+            </p>
+            <ul>
+              <li><b>Honest about its limit:</b> the tilt trigger is post-onset. It protects cleanup
+                crews during afterslides; it does not predict the first failure.</li>
+              <li><b>Analog on ADC1 only</b> — ADC2 dies the moment Wi-Fi comes up, so the channels
+                were assigned around that instead of debugged after.</li>
+              <li><b>Power before purchase:</b> 7.7 Wh usable works out to 30–40 h at idle, which is
+                what set the solar panel and buffer size.</li>
+            </ul>
+            <p class="card__meta">Agam, West Sumatra · ESP32 · 30–40 h on battery</p>
+          </article>
 
-          <ul class="contact-list">
-            <li class="reveal">
-              <a class="contact-link" href="#" data-placeholder="[EMAIL]" aria-disabled="true">
-                <span class="contact-link__label">Email</span>
-                <span class="contact-link__value">hello@yukisan.tech</span>
-                <span class="contact-link__icon" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li class="reveal">
-              <a class="contact-link" href="https://www.instagram.com/thatprrsun/" target="_blank" rel="noopener noreferrer">
-                <span class="contact-link__label">Instagram</span>
-                <span class="contact-link__value">thatprrsun</span>
-                <span class="contact-link__icon" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li class="reveal">
-              <a class="contact-link" href="https://github.com/yesyuki/" target="_blank" rel="noopener noreferrer">
-                <span class="contact-link__label">GitHub</span>
-                <span class="contact-link__value">yesyuki</span>
-                <span class="contact-link__icon" aria-hidden="true">→</span>
-              </a>
-            </li>
-            <li class="reveal">
-              <a class="contact-link" href="https://linkedin.com/in/yusufaivayuki/" target="_blank" rel="noopener noreferrer">
-                <span class="contact-link__label">LinkedIn</span>
-                <span class="contact-link__value">yusufaivayuki</span>
-                <span class="contact-link__icon" aria-hidden="true">→</span>
-              </a>
-            </li>
-          </ul>
+          <article class="card">
+            <h3>ESP32 AC controller</h3>
+            <p>
+              IR control for the bedroom AC, so the cloud app and its account disappear from the
+              path. ESPHome on the LAN, Home Assistant as the only interface.
+            </p>
+            <p class="card__meta">wiring + firmware notes in progress · <span class="wip">in build</span></p>
+          </article>
+
+          <article class="card">
+            <h3>DIY Bluetooth speaker</h3>
+            <p>
+              A used car speaker, an amplifier board and a Bluetooth module in a box that still
+              works. The first project where I learned that grounding and enclosure matter more than
+              the parts list.
+            </p>
+            <p class="card__meta">basic electronics · still in one piece</p>
+          </article>
         </div>
+
+        <div class="audit">
+          <h3><span aria-hidden="true">$ </span>router audit</h3>
+          <ol>
+            <li>
+              <b>Root had no password</b> and SSH allowed it. Fixed with a strong password hashed off
+              the device, plus a config backup taken before touching anything.
+            </li>
+            <li>
+              <b>Guest Wi-Fi isolated properly:</b> its own subnet, client isolation, internet only —
+              no route to anything in the house.
+            </li>
+            <li>
+              <b>The ISP intercepts DNS.</b> Proved it by querying a resolver directly from the WAN
+              side, then moved the router to DoH and confirmed the answers started coming from the
+              resolver I chose.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── notes ────────────────────────────────────────────────────────── -->
+    <section class="sec" id="notes" aria-labelledby="notes-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">05</span>
+          <div>
+            <h2 id="notes-h">notes</h2>
+            <p class="sec__lead">The part of the lab worth publishing. Full write-ups in the repo.</p>
+          </div>
+        </div>
+
+        <ol class="notes">
+          <li>
+            <p class="notes__k">frigate, auth</p>
+            <p>
+              “Auth enabled” enforced nothing: with no roles defined, <code>/api/config</code>,
+              <code>/api/events</code> and 30 days of recordings answered any device on the LAN.
+              Test authentication by curling from another host, not by reading the config file.
+            </p>
+          </li>
+          <li>
+            <p class="notes__k">home assistant, permissions</p>
+            <p>
+              HA has no per-user entity permissions. A standard user pulled all 255 entities from
+              <code>/api/states</code>, cameras included. Per-user dashboards with conditional cards
+              are good UX and not a security boundary — say so out loud.
+            </p>
+          </li>
+          <li>
+            <p class="notes__k">proxmox, tokens</p>
+            <p>
+              An API token with privilege separation off is root with a shorter password: 47
+              privileges, including allocate, delete and migrate. One token per consumer, in a
+              <code>600</code> file, so revocation stays surgical.
+            </p>
+          </li>
+          <li>
+            <p class="notes__k">esp32, analog</p>
+            <p>
+              ADC2 is unavailable while Wi-Fi is up. Every analog channel lives on ADC1, and that
+              constraint goes in the schematic, not in the postmortem.
+            </p>
+          </li>
+        </ol>
+
+        <p class="aside">
+          Longer versions, with the commands and the mistakes:
+          <a href="https://github.com/yesyuki/homelab" target="_blank" rel="noopener noreferrer">github.com/yesyuki/homelab ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── contact ──────────────────────────────────────────────────────── -->
+    <section class="sec sec--last" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">06</span>
+          <div>
+            <h2 id="contact-h">contact</h2>
+            <p class="sec__lead">Open to internships, student orgs, and arguments about home networks.</p>
+          </div>
+        </div>
+
+        <ul class="contact">
+          <li>
+            <span class="contact__k">email</span>
+            <a class="contact__v" href="mailto:yusufyuki03@gmail.com">yusufyuki03@gmail.com</a>
+            <button class="copy" type="button" data-copy="yusufyuki03@gmail.com" aria-label="Copy email address">copy</button>
+          </li>
+          <li>
+            <span class="contact__k">github</span>
+            <a class="contact__v" href="https://github.com/yesyuki" target="_blank" rel="noopener noreferrer">yesyuki</a>
+            <span class="contact__note">code + write-ups</span>
+          </li>
+          <li>
+            <span class="contact__k">linkedin</span>
+            <a class="contact__v" href="https://linkedin.com/in/yusufaivayuki" target="_blank" rel="noopener noreferrer">yusufaivayuki</a>
+            <span class="contact__note">the formal one</span>
+          </li>
+          <li>
+            <span class="contact__k">instagram</span>
+            <a class="contact__v" href="https://www.instagram.com/thatprrsun/" target="_blank" rel="noopener noreferrer">thatprrsun</a>
+            <span class="contact__note">the informal one</span>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <p>© <span id="year">2026</span> Yusuf Aiva Yuki</p>
-      <p>Built with HTML, CSS &amp; vanilla JavaScript.</p>
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span aria-hidden="true">$ </span>exit 0</p>
+      <p>Hand-written HTML, CSS and a small script. No framework, no analytics, no CDN.</p>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
