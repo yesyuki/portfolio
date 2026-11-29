@@ -54,6 +54,35 @@
   --selection: rgba(21, 113, 58, 0.16);
 }
 
+/* No JavaScript: the head script never runs, so follow the device with the same
+   token values. Keep this block in sync with [data-theme="light"] above. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f6f5f1;
+    --bg-elev: #fffefb;
+    --bg-elev-2: #efece4;
+    --line: #dcd8ce;
+    --line-soft: #e7e3da;
+    --fg: #1b2027;
+    --fg-strong: #0b0e12;
+    --dim: #5c666f;
+    --faint: #646e6a;
+    --green: #15713a;
+    --green-dim: #9cc7a8;
+    --amber: #8a5f00;
+    --red: #b42318;
+    --cyan: #0d6b73;
+    --selection: rgba(21, 113, 58, 0.16);
+    color-scheme: light;
+  }
+  :root:not([data-theme]) body {
+    background-image:
+      radial-gradient(60rem 26rem at 18% -10rem, rgba(21, 113, 58, 0.07), transparent 70%),
+      linear-gradient(to right, rgba(0, 0, 0, 0.022) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.022) 1px, transparent 1px);
+  }
+}
+
 /* ── base ─────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 

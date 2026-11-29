@@ -5,33 +5,61 @@
   var root = document.documentElement;
   var THEME_KEY = "yuki:theme";
 
-  /* ── theme ─────────────────────────────────────────────────────────── */
+  /* ── theme ─────────────────────────────────────────────────────────────
+     No stored choice → follow the device. The toggle stores an explicit
+     choice; `theme auto` in the console drops back to the device setting.
+     ──────────────────────────────────────────────────────────────────── */
   var themeBtn = document.getElementById("theme");
   var themeValue = document.getElementById("theme-value");
   var metaColor = document.querySelector('meta[name="theme-color"]');
+  var lightQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
 
-  function applyTheme(theme, remember) {
-    root.setAttribute("data-theme", theme);
-    if (themeValue) themeValue.textContent = theme;
-    if (themeBtn) themeBtn.setAttribute("aria-label", "Toggle colour theme, currently " + theme);
-    if (metaColor) metaColor.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
-    if (remember) {
-      try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* private mode */ }
+  function systemTheme() {
+    return lightQuery && lightQuery.matches ? "light" : "dark";
+  }
+
+  function storedTheme() {
+    try {
+      var value = localStorage.getItem(THEME_KEY);
+      return value === "light" || value === "dark" ? value : null;
+    } catch (e) {
+      return null;
     }
   }
 
-  try {
-    var saved = localStorage.getItem(THEME_KEY);
-    if (saved === "light" || saved === "dark") applyTheme(saved, false);
-  } catch (e) { /* ignore */ }
+  function applyTheme(theme, remember) {
+    root.setAttribute("data-theme", theme);
+    root.setAttribute("data-theme-mode", remember === false ? "auto" : "manual");
+    if (themeValue) themeValue.textContent = theme;
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-label",
+        "Colour theme: " + theme + (remember === false ? " (follows device)" : "") + ". Activate to switch.");
+    }
+    if (metaColor) metaColor.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
+    if (remember === true) {
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* private mode */ }
+    } else if (remember === false) {
+      try { localStorage.removeItem(THEME_KEY); } catch (e) { /* private mode */ }
+    }
+  }
+
+  /* the head script already picked the right one; this only syncs state */
+  var initialChoice = storedTheme();
+  applyTheme(initialChoice || systemTheme(), initialChoice ? true : false);
+
+  if (lightQuery) {
+    var onSchemeChange = function () {
+      if (!storedTheme()) applyTheme(systemTheme(), false);
+    };
+    if (lightQuery.addEventListener) lightQuery.addEventListener("change", onSchemeChange);
+    else if (lightQuery.addListener) lightQuery.addListener(onSchemeChange);
+  }
 
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       applyTheme(next, true);
-      if (out) {
-        printLine("theme → " + next, "ok");
-      }
+      printLine("theme → " + next + " (saved; `theme auto` goes back to the device)", "ok");
     });
   }
 
@@ -67,7 +95,7 @@
   var commands = {
     help: function () {
       printBlock(
-        "available: ls · cat <name> · open <section> · whoami · stack · theme <dark|light> · neofetch · clear\n" +
+        "available: ls · cat <name> · open <section> · whoami · stack · theme <dark|light|auto> · neofetch · clear\n" +
         "the page is fully readable without this box — this is just the fun way in.", "ok");
     },
     ls: function (arg) {
@@ -118,8 +146,13 @@
         "hardware  esp32 · sensors · 18650 + solar · a soldering iron");
     },
     theme: function (arg) {
+      if (arg === "auto") {
+        applyTheme(systemTheme(), false);
+        printLine("theme → auto (" + systemTheme() + "), following the device", "ok");
+        return;
+      }
       if (arg !== "dark" && arg !== "light") {
-        printLine("usage: theme dark | theme light", "warn");
+        printLine("usage: theme dark | theme light | theme auto", "warn");
         return;
       }
       applyTheme(arg, true);

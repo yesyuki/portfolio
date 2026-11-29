@@ -16,8 +16,12 @@ assets/favicon.svg
 ## The command box
 
 The hero has a small command reader — it is optional, the page works without JavaScript.
-Supported: `ls`, `cat <name>`, `open <section>`, `whoami`, `stack`, `theme <dark|light>`,
+Supported: `ls`, `cat <name>`, `open <section>`, `whoami`, `stack`, `theme <dark|light|auto>`,
 `neofetch`, `sudo`, `clear`. Arrow keys walk the history.
+
+Theme: with no stored choice the page follows `prefers-color-scheme`; the header toggle stores
+explicit dark/light, and `theme auto` clears it. With JavaScript off, a CSS media query does the
+same job, which is why the light token block is duplicated inside `@media (prefers-color-scheme: light)`.
 
 ## Local preview
 
