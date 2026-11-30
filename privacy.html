@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Privacy policy — yukisan.tech</title>
+  <meta name="description" content="How the personal Hermes agent at yukisan.tech handles Google user data.">
+  <meta name="author" content="Yusuf Aiva Yuki">
+  <link rel="canonical" href="https://yukisan.tech/privacy.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <style>
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --bg: #080b0f; --fg: #dbe3ea; --dim: #8b97a3; --line: #1a2430; --green: #6ee78a;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f6f5f1; --fg: #1b2027; --dim: #5c666f; --line: #dcd8ce; --green: #15713a; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 15px/1.7 var(--mono); -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 68ch; margin: 0 auto; padding: 56px 20px 96px; }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { font-size: 13px; display: inline-block; margin-bottom: 32px; }
+    h1 { font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px; }
+    .sub { color: var(--dim); font-size: 13px; margin: 0 0 36px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--dim);
+         margin: 34px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+    p, li { font-size: 14px; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    code { font-size: 13px; color: var(--green); }
+    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
+             color: var(--dim); font-size: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← yukisan.tech</a>
+
+  <h1>Privacy policy</h1>
+  <p class="sub">Applies to the personal Hermes agent operated by Yusuf Aiva Yuki · last updated 30 November 2026</p>
+
+  <p>This site is a personal portfolio. It has no analytics, no cookies, no tracking, and no
+  advertising. The only Google user data involved comes from a private, single-user automation
+  agent (the <em>Hermes agent</em>) that I run on my own hardware for my own account.</p>
+
+  <h2>What the agent accesses</h2>
+  <p>When I authorize the agent with my own Google account, it may access:</p>
+  <ul>
+    <li><strong>Gmail</strong> — read message metadata and bodies, and send or reply to mail on my behalf when I ask it to.</li>
+    <li><strong>Google Calendar</strong> — read my events to answer schedule questions, and create or delete events I explicitly approve.</li>
+    <li><strong>Google Drive, Docs and Sheets</strong> — search, read, create or update files and documents I ask it to work with.</li>
+    <li><strong>Contacts</strong> — read names, e-mail addresses and phone numbers when resolving a recipient.</li>
+  </ul>
+
+  <h2>How that data is used and stored</h2>
+  <ul>
+    <li>Data is used only to answer my own requests and to perform actions I ask for. Nothing else.</li>
+    <li>It is stored on a server I control, in my home network in Indonesia, in plain local files and small databases.</li>
+    <li>OAuth tokens are stored locally on that same server with owner-only file permissions, and are revoked on request.</li>
+    <li>No data is sold, rented, shared with third parties, or used to train models.</li>
+    <li>Data is not used for advertising, profiling, or credit or lending purposes.</li>
+    <li>There is no human access other than me. No other person can read the data, and no employee or contractor has access.</li>
+  </ul>
+
+  <h2>Limited use</h2>
+  <p>The agent's use of Google user data adheres to the
+  <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
+  including the Limited Use requirements. Data received from Google APIs is used only to provide the
+  features described above, which are visible to the user of the agent — me.</p>
+
+  <h2>Retention and deletion</h2>
+  <ul>
+    <li>Message and event contents are kept only as long as needed for the task at hand, in local caches on my server.</li>
+    <li>I can delete any of that data at any time by deleting the local files, or by revoking access entirely.</li>
+    <li>Revoking access: visit <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a> and remove the app. The agent keeps no usable token afterwards.</li>
+    <li>For questions or a deletion request, e-mail <a href="mailto:yusufyuki03@gmail.com">yusufyuki03@gmail.com</a>.</li>
+  </ul>
+
+  <h2>Third-party services</h2>
+  <p>The agent may call model providers and public APIs (for example OpenStreetMap or a weather
+  service) to answer a question. Only the minimum content needed for that request is sent, and no
+  Google credentials are ever passed to them.</p>
+
+  <footer>Yusuf Aiva Yuki · yusufyuki03@gmail.com · yukisan.tech</footer>
+</main>
+</body>
+</html>
