@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Yusuf Aiva Yuki — homelab, jaringan, embedded</title>
+  <meta name="description" content="Mahasiswa Teknik Komputer Telkom University. Menjalankan homelab Proxmox, jaringan OpenWrt yang dikeraskan, dan layanan kecil yang benar-benar dipakai di rumah — setiap klaim disertai perintah pembuktinya.">
+  <meta name="author" content="Yusuf Aiva Yuki">
+  <meta name="theme-color" content="#080b0f">
+  <link rel="canonical" href="https://yukisan.tech/id/">
+  <link rel="alternate" hreflang="en" href="https://yukisan.tech/">
+  <link rel="alternate" hreflang="id" href="https://yukisan.tech/id/">
+  <link rel="alternate" hreflang="x-default" href="https://yukisan.tech/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yusuf Aiva Yuki — homelab, jaringan, embedded">
+  <meta property="og:description" content="Satu node Proxmox, sepuluh guest, dua kamera, dan layanan yang bergantung pada rumah ini. Infrastruktur belajar sendiri, dengan buktinya.">
+  <meta property="og:url" content="https://yukisan.tech/id/">
+  <meta property="og:site_name" content="yukisan.tech">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Runs before first paint: an explicit choice wins, otherwise follow the device. */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("yuki:theme"); } catch (e) { /* private mode */ }
+      if (theme !== "light" && theme !== "dark") {
+        var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
+        theme = mq && mq.matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <noscript><style>.theme { display: none !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">lewati ke isi</a>
+
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a class="brand" href="/id/" aria-label="Yusuf Aiva Yuki — halaman utama">
+        <span class="brand__prompt" aria-hidden="true">yuki@homelab</span><span class="brand__path">:~$</span><span class="brand__cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Bagian">
+        <a href="#tentang"><span aria-hidden="true">~/</span>tentang</a>
+        <a href="#layanan"><span aria-hidden="true">~/</span>layanan</a>
+        <a href="#tamu"><span aria-hidden="true">~/</span>tamu</a>
+        <a href="#perangkat"><span aria-hidden="true">~/</span>perangkat</a>
+        <a href="/id/notes/"><span aria-hidden="true">~/</span>catatan</a>
+        <a href="#kontak"><span aria-hidden="true">~/</span>kontak</a>
+      </nav>
+      <div class="lang" aria-label="Language / Bahasa">
+        <a href="/" lang="en" hreflang="en">en</a>
+        <span aria-current="true" lang="id">id</span>
+      </div>
+      <button class="theme" id="theme" type="button" aria-label="Ganti tema warna, sekarang gelap">
+        <span class="theme__key" aria-hidden="true">tema</span>
+        <span class="theme__value" id="theme-value">gelap</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ── hero ─────────────────────────────────────────────────────────── -->
+    <section class="hero" id="atas">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__sign" aria-hidden="true">$</span> whoami</p>
+          <h1>Yusuf<br>Aiva Yuki</h1>
+          <p class="hero__lead">
+            Mahasiswa Teknik Komputer di Bandung yang menjalankan sendiri infrastruktur yang ia
+            pelajari: satu node Proxmox, sepuluh guest, router yang dikeraskan, dan beberapa layanan
+            kecil yang benar-benar dipakai orang di rumah ini.
+          </p>
+          <p class="hero__sub">
+            Semua yang ada di bawah sudah terpasang. Sebagian besar pernah rusak setidaknya sekali,
+            dan bagian menariknya adalah apa yang diajarkan kerusakan itu.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#layanan">buka ~/layanan</a>
+            <a class="btn" href="/id/notes/">baca catatan</a>
+            <a class="btn" href="https://github.com/yesyuki" target="_blank" rel="noopener noreferrer">github ↗</a>
+          </div>
+
+          <dl class="facts">
+            <div><dt>peran</dt><dd>S1 Teknik Komputer</dd></div>
+            <div><dt>kampus</dt><dd>Telkom University</dd></div>
+            <div><dt>cara</dt><dd>belajar sendiri</dd></div>
+          </dl>
+        </div>
+
+        <aside class="win win--fetch" aria-label="Ringkasan sistem">
+          <div class="win__bar" aria-hidden="true">
+            <span class="win__dot"></span><span class="win__dot"></span><span class="win__dot"></span>
+            <span class="win__title">~/homelab</span>
+          </div>
+          <div class="win__body">
+            <pre class="tree" aria-label="Daftar guest di pve-01"><span class="g">pve-01</span>
+|- <span class="n">100</span> home-assistant
+|- <span class="n">101</span> frigate
+|- <span class="n">102</span> immich
+|- <span class="n">103</span> nginx-proxy-manager
+|- <span class="n">104</span> pixelfed
+`- <span class="d">+5 lainnya</span></pre>
+            <dl class="kv">
+              <div><dt>os</dt><dd>Proxmox VE · Debian</dd></div>
+              <div><dt>bentuk</dt><dd>1 node · 10 guest · 2 kamera</dd></div>
+              <div><dt>lokasi</dt><dd>Jakarta / Bandung</dd></div>
+              <div><dt>sekarang</dt><dd>Kotoba — pembaca subtitle JP</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <p class="aside" style="margin-left:0">
+          Halaman ini berbahasa Indonesia; versi Inggrisnya lebih lengkap dan selalu jadi acuan
+          terjemahan: <a href="/" hreflang="en">yukisan.tech ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── tentang ──────────────────────────────────────────────────────── -->
+    <section class="sec" id="tentang" aria-labelledby="tentang-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">01</span>
+          <div>
+            <h2 id="tentang-h">tentang</h2>
+            <p class="sec__lead">Dari mana minatnya mulai, dan sekarang dipakai untuk apa.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Saya belajar komputer dengan merusak komputer di rumah lalu memperbaikinya sendiri. Itu
+            berubah jadi lab: satu host Proxmox tempat server media, foto, kamera, dan otomasi rumah
+            tinggal, di jaringan yang saya konfigurasi sendiri dan bisa jelaskan baris per baris.
+          </p>
+          <p>
+            Saya paling suka bagian setelah tutorial selesai — layanan yang tetap hidup berbulan-bulan,
+            aturan router yang benar-benar memblokir yang katanya diblokir, sensor yang melaporkan
+            lereng sungguhan dan bukan demo yang bersih. Jadi klaim saya uji, termasuk klaim saya
+            sendiri: kalau saya bilang sebuah sistem terkunci, saya mau ada perintah yang keluarannya
+            membuktikan itu.
+          </p>
+          <p>
+            Ini versi pendeknya. Versi panjang, lengkap dengan insiden dan angkanya, ada di
+            <a href="/id/notes/">catatan</a> dan di
+            <a href="https://github.com/yesyuki/homelab" target="_blank" rel="noopener noreferrer">github.com/yesyuki/homelab</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── layanan ──────────────────────────────────────────────────────── -->
+    <section class="sec" id="layanan" aria-labelledby="layanan-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">02</span>
+          <div>
+            <h2 id="layanan-h">layanan</h2>
+            <p class="sec__lead">Yang jalan sebagai user unit di mesin yang selalu hidup. Buka baris untuk keputusannya.</p>
+          </div>
+        </div>
+
+        <div class="svc-list">
+          <details class="svc" id="portal">
+            <summary>
+              <span class="svc__state" data-state="active"><span class="dot" aria-hidden="true"></span>aktif</span>
+              <span class="svc__unit">portal.service</span>
+              <span class="svc__what">satu halaman yang menjawab “semua hidup?”</span>
+              <span class="svc__stack">python 3.13 stdlib · systemd --user</span>
+            </summary>
+            <div class="svc__body">
+              <div>
+                <h3>masalahnya</h3>
+                <p>
+                  Enam web UI untuk menjawab satu pertanyaan. Proxmox, Home Assistant, Frigate, server
+                  media — masing-masing dengan login sendiri dan versi “sehat” sendiri.
+                </p>
+                <h3>bentuknya</h3>
+                <p>
+                  Dasbor yang dirender di server: satu tile per layanan, TCP connect ke
+                  <code>host:port</code>, thread pool yang memeriksa semuanya paralel dengan timeout
+                  1,5 s, cache 15 s dan penggabungan permintaan supaya sepuluh tab terbuka tetap
+                  hanya satu putaran pemeriksaan. Data Proxmox dan Home Assistant dibaca di sisi
+                  server, jadi tokennya tidak pernah sampai ke browser.
+                </p>
+              </div>
+              <div>
+                <h3>keputusan</h3>
+                <ul>
+                  <li><b>Hanya stdlib.</b> Tanpa pip, tanpa CDN, tanpa npm. Halaman tetap utuh saat
+                    internet mati — justru saat halaman status paling dibutuhkan.</li>
+                  <li><b>TCP, bukan HTTP.</b> Proxy yang menjawab 200 belum berarti aplikasinya hidup.</li>
+                  <li><b>User unit.</b> Tanpa root, tanpa beban container untuk sesuatu yang cuma
+                    membaca API.</li>
+                </ul>
+                <p class="svc__meta">~1.050 baris Python · 15 layanan · repo privat, tersedia atas permintaan</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="svc" id="stockroom">
+            <summary>
+              <span class="svc__state" data-state="active"><span class="dot" aria-hidden="true"></span>aktif</span>
+              <span class="svc__unit">stockroom.service</span>
+              <span class="svc__what">stok masuk/keluar dengan jejak audit yang berarti</span>
+              <span class="svc__stack">flask · sqlite · qrcode · openpyxl</span>
+            </summary>
+            <div class="svc__body">
+              <div>
+                <h3>masalahnya</h3>
+                <p>
+                  Rak sungguhan, dua orang, satu spreadsheet. Spreadsheet rusak begitu dua orang
+                  menulis bersamaan, dan tidak pernah menyebut siapa memindahkan apa.
+                </p>
+                <h3>bentuknya</h3>
+                <p>
+                  Flask + SQLite, sekitar seribu baris dan sepuluh template. Pindai label QR, ketik
+                  jumlahnya, Enter. Setiap pergerakan membawa user yang login, jadi riwayatnya bisa
+                  dipertanggungjawabkan sejak awal.
+                </p>
+              </div>
+              <div>
+                <h3>keputusan</h3>
+                <ul>
+                  <li><b>Login bersama ditolak,</b> bukan sekadar tidak dianjurkan — satu akun bersama
+                    membuat jejak audit jadi hiasan.</li>
+                  <li><b>SQLite dengan sengaja.</b> Satu penulis, beberapa ribu baris, satu mesin:
+                    filenya sendiri adalah backup. Postgres cuma akan jadi simbol status.</li>
+                  <li><b>Ekspor itu fitur.</b> Snapshot Excel dan log lengkap, karena orang yang
+                    memakai ini percaya spreadsheet.</li>
+                  <li><b>QR itu 2D.</b> Scanner laser 1D tidak bisa membacanya; itu ditulis di awal,
+                    bukan ditemukan saat sudah di depan rak.</li>
+                </ul>
+                <p class="svc__meta">ada test untuk jalur transaksi · repo privat, tersedia atas permintaan</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="svc" id="kotoba">
+            <summary>
+              <span class="svc__state" data-state="wip"><span class="dot" aria-hidden="true"></span>dibangun</span>
+              <span class="svc__unit">kotoba.service</span>
+              <span class="svc__what">subtitle Jepang, dipecah per kata, saat episode berjalan</span>
+              <span class="svc__stack">python · jmdict sqlite · tokenizer</span>
+            </summary>
+            <div class="svc__body">
+              <div>
+                <h3>masalahnya</h3>
+                <p>
+                  Menonton anime dengan subtitle Jepang berarti menjeda, mengetik satu kata ke kamus,
+                  lalu kehilangan adegannya. Pencariannya seharusnya terjadi di tempat kata itu
+                  berada.
+                </p>
+                <h3>bentuknya</h3>
+                <p>
+                  Pemutar lokal yang memecah setiap baris subtitle jadi token, mencarinya di basis
+                  data JMdict offline, lalu menampilkan bacaan dan arti di bawah subtitle saat video
+                  berjalan.
+                </p>
+              </div>
+              <div>
+                <h3>status</h3>
+                <ul>
+                  <li>Pemutar, cache, dan penyelarasan per baris sudah jalan.</li>
+                  <li>Pencarian kamus jalan offline; tanpa akun, tanpa API key.</li>
+                  <li>Berikutnya: antrean ulang untuk kata yang benar-benar saya cari.</li>
+                </ul>
+                <p class="svc__meta">alasan saya serius belajar bahasa Jepang · sedang dikerjakan</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <p class="aside">
+          Ada lebih banyak unit dari ini — dashboard, ledger anggaran mingguan, timer backup. Tiga di
+          atas yang layak dijelaskan.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── tamu ─────────────────────────────────────────────────────────── -->
+    <section class="sec" id="tamu" aria-labelledby="tamu-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">03</span>
+          <div>
+            <h2 id="tamu-h">tamu</h2>
+            <p class="sec__lead">Satu node Proxmox, sepuluh guest. Yang benar-benar bekerja:</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <caption class="sr-only">VM dan container di node Proxmox</caption>
+            <thead>
+              <tr><th scope="col">id</th><th scope="col">guest</th><th scope="col">tugasnya</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>100</td><td>home-assistant</td><td>VM OS — dua AC, dua kamera, dasbor per orang</td></tr>
+              <tr><td>101</td><td>frigate</td><td>NVR — 30 hari rekaman terus-menerus, 2 kamera, deteksi di CPU secara sadar</td></tr>
+              <tr><td>102</td><td>immich</td><td>perpustakaan foto, unggahan dari HP, tanpa cloud</td></tr>
+              <tr><td>103</td><td>nginx-proxy-manager</td><td>satu tempat untuk hostname dan sertifikat</td></tr>
+              <tr><td>104</td><td>pixelfed</td><td>feed foto yang saya host sendiri</td></tr>
+              <tr><td>105</td><td>bookorbit</td><td>rak buku dan dokumen</td></tr>
+              <tr><td>106</td><td>myspeed</td><td>riwayat kecepatan internet — supaya bisa berdebat dengan ISP pakai data</td></tr>
+              <tr><td>107</td><td>pufferpanel</td><td>kendali server game</td></tr>
+              <tr><td>108</td><td>media</td><td>film dan serial untuk rumah</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="twocol">
+          <div class="card">
+            <h3>frigate: yang diajarkan kamera</h3>
+            <p>
+              Dua kamera IP murah, 30 hari rekaman terus-menerus, 14 hari retensi gerakan, klip
+              deteksi dengan 5 s sebelum dan sesudah. Deteksi di CPU itu pilihan — dua kamera
+              frame-rate rendah masih muat, jadi tidak perlu beli Coral dan tidak perlu meneruskan GPU.
+            </p>
+            <p class="card__meta">kisah autentikasinya ada di <a href="#catatan">catatan</a></p>
+          </div>
+          <div class="card">
+            <h3>home assistant: bidang kendali</h3>
+            <p>
+              Jembatan ESP32 untuk AC kamar, unit Tuya di kamar orang tua, kamera sebagai entitas,
+              MQTT untuk event, dan satu dasbor per orang. User dibuat lewat WebSocket API, bukan
+              diklik satu-satu; password dibuatkan lalu diserahkan sebagai “ganti ini dulu”.
+            </p>
+            <p class="card__meta">plus model izin yang tidak dimiliki Home Assistant</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── perangkat ────────────────────────────────────────────────────── -->
+    <section class="sec" id="perangkat" aria-labelledby="perangkat-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">04</span>
+          <div>
+            <h2 id="perangkat-h">perangkat</h2>
+            <p class="sec__lead">Hal-hal dengan anggaran daya, bukan file konfigurasi.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card card--wide">
+            <p class="card__kicker">tugas kuliah · tim lima orang · anggaran di bawah Rp1 juta</p>
+            <h3>LandSlide Alert Unit</h3>
+            <p>
+              Unit peringatan tiga tingkat untuk tebing jalan provinsi Sungai Landia di Agam, Sumatera
+              Barat, tempat longsor susulan pernah menghentikan ekskavator yang sedang membersihkan
+              longsor pertama. ESP32, satu probe kelembapan kapasitif, MPU6050 untuk kemiringan dan
+              getaran, sensor hujan, alarm terkunci yang hanya bisa direset orang.
+            </p>
+            <ul>
+              <li><b>Jujur soal batasnya:</b> pemicu kemiringan bekerja setelah longsor mulai
+                bergerak. Alat ini melindungi tim pembersihan saat longsor susulan; bukan memprediksi
+                longsor pertama.</li>
+              <li><b>Analog hanya di ADC1</b> — ADC2 mati begitu Wi-Fi menyala, jadi pinnya dipilih
+                dengan aturan itu sejak awal, bukan diperbaiki setelah gagal.</li>
+              <li><b>Diuji sebelum dibangun:</b> firmware aslinya dijalankan di PC dengan clock dan
+                sensor palsu — 14 kasus, termasuk latch dan probe yang dicabut.</li>
+            </ul>
+            <p class="card__meta">Agam, Sumatera Barat · ESP32 · Rp171.000 suku cadang · <a href="/id/notes/lsau.html">studi kasus →</a></p>
+          </article>
+
+          <article class="card">
+            <h3>Kontroler AC ESP32</h3>
+            <p>
+              Kendali IR untuk AC kamar, supaya aplikasi cloud dan akunnya hilang dari jalur.
+              ESPHome di LAN, Home Assistant sebagai satu-satunya antarmuka.
+            </p>
+            <p class="card__meta">catatan wiring + firmware sedang disusun · <span class="wip">sedang dibangun</span></p>
+          </article>
+
+          <article class="card">
+            <h3>Speaker Bluetooth rakitan</h3>
+            <p>
+              Speaker mobil bekas, board amplifier, dan modul Bluetooth di dalam kotak yang masih
+              berfungsi. Proyek pertama yang mengajarkan bahwa grounding dan enclosure lebih penting
+              dari daftar komponen.
+            </p>
+            <p class="card__meta">elektronika dasar · masih utuh</p>
+          </article>
+        </div>
+
+        <div class="audit">
+          <h3><span aria-hidden="true">$ </span>audit router</h3>
+          <ol>
+            <li>
+              <b>Root tanpa password</b> dan SSH membiarkannya. Diperbaiki dengan password kuat yang
+              di-hash di luar perangkat, plus backup konfigurasi sebelum menyentuh apa pun.
+            </li>
+            <li>
+              <b>Wi-Fi tamu diisolasi dengan benar:</b> subnet sendiri, client isolation, hanya
+              internet — tanpa rute ke apa pun di rumah.
+            </li>
+            <li>
+              <b>ISP menyadap DNS.</b> Dibuktikan dengan menanyakan langsung ke resolver dari sisi
+              WAN, lalu router dipindah ke DoH dan jawabannya terbukti datang dari resolver yang saya
+              pilih.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── catatan ──────────────────────────────────────────────────────── -->
+    <section class="sec" id="catatan" aria-labelledby="catatan-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">05</span>
+          <div>
+            <h2 id="catatan-h">catatan</h2>
+            <p class="sec__lead">Bagian dari lab yang layak diterbitkan. Versi panjangnya di <a href="/id/notes/">catatan</a>.</p>
+          </div>
+        </div>
+
+        <ol class="notes">
+          <li>
+            <p class="notes__k">frigate, autentikasi</p>
+            <p>
+              “Auth enabled” tidak menegakkan apa pun: tanpa role yang didefinisikan,
+              <code>/api/config</code>, <code>/api/events</code>, dan 30 hari rekaman menjawab
+              perangkat apa pun di LAN. Uji autentikasi dengan curl dari host lain, bukan dengan
+              membaca file konfigurasi.
+            </p>
+          </li>
+          <li>
+            <p class="notes__k">home assistant, izin</p>
+            <p>
+              HA tidak punya izin entitas per user. User standar menarik 255 entitas dari
+              <code>/api/states</code>, termasuk kamera. Dasbor per user dengan conditional card itu
+              UX yang bagus, bukan batas keamanan — katakan terus terang.
+            </p>
+          </li>
+          <li>
+            <p class="notes__k">proxmox, token</p>
+            <p>
+              Token API dengan privilege separation mati itu sama dengan root dengan password lebih
+              pendek: 47 privilege, termasuk allocate, delete, dan migrate. Satu token per konsumen,
+              di file <code>600</code>, supaya pencabutannya tepat sasaran.
+            </p>
+          </li>
+          <li>
+            <p class="notes__k">esp32, analog</p>
+            <p>
+              ADC2 tidak bisa dipakai selama Wi-Fi menyala. Semua kanal analog tinggal di ADC1, dan
+              batasan itu masuk ke skema, bukan ke laporan setelah kejadian.
+            </p>
+          </li>
+        </ol>
+
+        <p class="aside">
+          Tiga tulisan lebih panjang, lengkap dengan angka dan kesalahannya:
+          <a href="/id/notes/">homelab · kotoba · lsau →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── kontak ───────────────────────────────────────────────────────── -->
+    <section class="sec sec--last" id="kontak" aria-labelledby="kontak-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">06</span>
+          <div>
+            <h2 id="kontak-h">kontak</h2>
+            <p class="sec__lead">Terbuka untuk magang, organisasi mahasiswa, dan perdebatan soal jaringan rumah.</p>
+          </div>
+        </div>
+
+        <ul class="contact">
+          <li>
+            <span class="contact__k">email</span>
+            <a class="contact__v" href="mailto:yusufyuki03@gmail.com">yusufyuki03@gmail.com</a>
+            <button class="copy" type="button" data-copy="yusufyuki03@gmail.com" aria-label="Salin alamat email">salin</button>
+          </li>
+          <li>
+            <span class="contact__k">github</span>
+            <a class="contact__v" href="https://github.com/yesyuki" target="_blank" rel="noopener noreferrer">yesyuki</a>
+            <span class="contact__note">kode + tulisan</span>
+          </li>
+          <li>
+            <span class="contact__k">linkedin</span>
+            <a class="contact__v" href="https://linkedin.com/in/yusufaivayuki" target="_blank" rel="noopener noreferrer">yusufaivayuki</a>
+            <span class="contact__note">yang formal</span>
+          </li>
+          <li>
+            <span class="contact__k">instagram</span>
+            <a class="contact__v" href="https://www.instagram.com/thatprrsun/" target="_blank" rel="noopener noreferrer">thatprrsun</a>
+            <span class="contact__note">yang santai</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span aria-hidden="true">$ </span>exit 0</p>
+      <p>HTML, CSS, dan skrip kecil ditulis tangan. Tanpa framework, tanpa analytics, tanpa CDN.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

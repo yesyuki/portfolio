@@ -27,13 +27,23 @@
     }
   }
 
+  /* The page language decides the theme labels; the value is a UI word, not a token. */
+  var LANG = (root.getAttribute("lang") || "en").slice(0, 2);
+  var T = LANG === "id"
+    ? { dark: "gelap", light: "terang",
+        aria: "Tema warna: ", device: " (mengikuti perangkat)", act: " Aktifkan untuk mengganti.",
+        saved: " (tersimpan; `tema auto` kembali mengikuti perangkat)" }
+    : { dark: "dark", light: "light",
+        aria: "Colour theme: ", device: " (follows device)", act: " Activate to switch.",
+        saved: " (saved; `theme auto` goes back to the device)" };
+
   function applyTheme(theme, remember) {
     root.setAttribute("data-theme", theme);
     root.setAttribute("data-theme-mode", remember === false ? "auto" : "manual");
-    if (themeValue) themeValue.textContent = theme;
+    if (themeValue) themeValue.textContent = T[theme] || theme;
     if (themeBtn) {
       themeBtn.setAttribute("aria-label",
-        "Colour theme: " + theme + (remember === false ? " (follows device)" : "") + ". Activate to switch.");
+        T.aria + (T[theme] || theme) + (remember === false ? T.device : "") + T.act);
     }
     if (metaColor) metaColor.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
     if (remember === true) {
@@ -59,7 +69,7 @@
     themeBtn.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       applyTheme(next, true);
-      printLine("theme → " + next + " (saved; `theme auto` goes back to the device)", "ok");
+      printLine((LANG === "id" ? "tema → " : "theme → ") + (T[next] || next) + T.saved, "ok");
     });
   }
 

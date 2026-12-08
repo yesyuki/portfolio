@@ -230,6 +230,24 @@ code {
 .theme__key { color: var(--faint); margin-right: 6px; }
 .theme__value { color: var(--green); }
 
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.lang a, .lang span {
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+.lang a { color: var(--dim); }
+.lang a:hover { color: var(--green); border-color: var(--line); }
+.lang [aria-current="true"] { color: var(--green); }
+
 /* ── hero ─────────────────────────────────────────────────────────────── */
 .hero { padding: clamp(44px, 8vw, 92px) 0 clamp(28px, 4vw, 44px); }
 

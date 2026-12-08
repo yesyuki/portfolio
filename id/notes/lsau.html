@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>LSAU — alarm lereng yang tidak mengaku bisa memprediksi | yukisan.tech</title>
+  <meta name="description" content="Alarm lereng ESP32 untuk tebing jalan di Agam, Sumatera Barat: mesin status tiga tingkat dengan latch, analog hanya di ADC1, 14 kasus uji simulasi, Rp171.000 suku cadang — dan empat klaim yang sengaja tidak dibuat.">
+  <meta name="author" content="Yusuf Aiva Yuki">
+  <meta name="theme-color" content="#080b0f">
+  <link rel="canonical" href="https://yukisan.tech/id/notes/lsau.html">
+  <link rel="alternate" hreflang="en" href="https://yukisan.tech/notes/lsau.html">
+  <link rel="alternate" hreflang="id" href="https://yukisan.tech/id/notes/lsau.html">
+  <link rel="alternate" hreflang="x-default" href="https://yukisan.tech/notes/lsau.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LSAU — alarm lereng yang tidak mengaku bisa memprediksi">
+  <meta property="og:description" content="Post-onset sejak desain: alarm ESP32 untuk tim pembersihan selama jendela longsor susulan. Latch tiga tingkat, firmware diuji di PC, Rp171.000 suku cadang.">
+  <meta property="og:url" content="https://yukisan.tech/id/notes/lsau.html">
+  <meta property="og:site_name" content="yukisan.tech">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("yuki:theme"); } catch (e) { /* private mode */ }
+      if (theme !== "light" && theme !== "dark") {
+        var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
+        theme = mq && mq.matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <noscript><style>.theme { display: none !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">lewati ke isi</a>
+
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a class="brand" href="/id/" aria-label="Yusuf Aiva Yuki — halaman utama">
+        <span class="brand__prompt" aria-hidden="true">yuki@homelab</span><span class="brand__path">:~$</span><span class="brand__cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Bagian">
+        <a href="/id/#tentang"><span aria-hidden="true">~/</span>tentang</a>
+        <a href="/id/#layanan"><span aria-hidden="true">~/</span>layanan</a>
+        <a href="/id/#tamu"><span aria-hidden="true">~/</span>tamu</a>
+        <a href="/id/#perangkat"><span aria-hidden="true">~/</span>perangkat</a>
+        <a href="/id/notes/" aria-current="true"><span aria-hidden="true">~/</span>catatan</a>
+        <a href="/id/#kontak"><span aria-hidden="true">~/</span>kontak</a>
+      </nav>
+      <div class="lang" aria-label="Language / Bahasa">
+        <a href="/notes/lsau.html" lang="en" hreflang="en">en</a>
+        <span aria-current="true" lang="id">id</span>
+      </div>
+      <button class="theme" id="theme" type="button" aria-label="Ganti tema warna, sekarang gelap">
+        <span class="theme__key" aria-hidden="true">tema</span>
+        <span class="theme__value" id="theme-value">gelap</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="post-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/id/notes/">catatan</a> / lsau</p>
+        <p class="eyebrow"><span class="eyebrow__sign" aria-hidden="true">$</span> cat catatan/lsau.md</p>
+        <h1>LandSlide Alert Unit: alarm lereng yang tidak mengaku bisa memprediksi</h1>
+        <p class="hero__lead">
+          Alarm lereng tiga tingkat untuk tebing jalan provinsi Sungai Landia di Agam, Sumatera Barat
+          — yang longsor pada November 2026. ESP32 memantau kelembapan tanah, hujan, dan kemiringan,
+          lalu menyalakan alarm yang tetap menyala sampai ada orang yang meresetnya.
+        </p>
+        <p class="post-meta">
+          <span><b>mata kuliah</b> AZK1EAB3 Pengantar Rekayasa dan Desain</span>
+          <span><b>tim</b> lima orang</span>
+          <span><b>suku cadang</b> Rp171.000 aktual</span>
+          <span><b>pengujian</b> 14/14 kasus simulasi</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── lokasi ───────────────────────────────────────────────────────── -->
+    <section class="sec" id="lokasi" aria-labelledby="lokasi-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">01</span>
+          <div>
+            <h2 id="lokasi-h">lokasinya</h2>
+            <p class="sec__lead">Kenapa klaim yang berguna di sini lebih kecil daripada “peringatan dini”.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Longsor pertama menutup jalan provinsi. Saat tim sedang membersihkannya, longsor susulan
+            sekitar pukul 10.00 menghentikan pekerjaan ekskavator, dan pembersihan baru dilanjutkan
+            keesokan harinya. Orang yang paling terancam pada kejadian kedua bukan pengendara yang
+            melaju 40 km/jam — mereka berdiri persis di tempat longsor berikutnya akan jatuh,
+            berjam-jam, di samping alat berat.
+          </p>
+          <p>
+            Itulah kebutuhan yang dijawab alat ini: <em>apakah tebing ini bergerak sekarang, dan
+            apakah semua orang di dekatnya tahu sebelum longsor berikutnya turun?</em> Sensor
+            kemiringan tidak bisa menjawab itu sebelum kegagalan pertama, jadi alat ini tidak
+            berpura-pura bisa. Ia mengawasi lereng tempat ia dipasang, mengunci alarm ketika lereng
+            bergerak, dan membiarkan alarm itu menyala selama orang masih bekerja di bawahnya.
+          </p>
+          <p>
+            Peringatan cuaca regional juga tidak bisa menjawabnya. Peringatan itu bisa bilang satu
+            kabupaten sedang dalam status hujan lebat; ia tidak bisa bilang bahwa dua belas meter
+            tebing ini jenuh air saat ini.
+          </p>
+        </div>
+
+        <div class="limits" id="batas">
+          <p class="limits__k">yang tidak diklaim alat ini</p>
+          <p>
+            <b>Post-onset sejak desain.</b> Saat lereng sudah bergerak 10° dari posisi pemasangannya,
+            kegagalan sudah dimulai. Alat ini pengaman longsor susulan untuk tim pembersihan dan
+            warga, bukan prediktor, dan bukan peringatan untuk pengendara berkecepatan tinggi.
+            Kalimat itu ada di bagian kebutuhan pada laporan, bukan di catatan kaki — karena penguji
+            akan menemukannya juga.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── alarm ────────────────────────────────────────────────────────── -->
+    <section class="sec" id="alarm" aria-labelledby="alarm-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">02</span>
+          <div>
+            <h2 id="alarm-h">alarmnya</h2>
+            <p class="sec__lead">Tiga tingkat, satu latch, dan status gangguan yang tidak pernah terbaca “aman”.</p>
+          </div>
+        </div>
+
+        <pre class="sm" aria-label="Status dan perpindahannya"><span class="st">BOOT</span> <span class="arrow">→</span> <span class="st">SELF-TEST</span> <span class="arrow">→</span> <span class="aman">AMAN</span>
+
+<span class="aman">AMAN</span>    <span class="arrow">→</span> <span class="waspada">WASPADA</span>
+  tanah ≥ 70 % + hujan dalam 15 s
+
+<span class="waspada">WASPADA</span> <span class="arrow">→</span> <span class="bahaya">BAHAYA</span>
+  miring ≥ 10° dari posisi boot,
+  3×250 ms <span class="arrow">→</span> terkunci
+
+<span class="waspada">WASPADA</span> <span class="arrow">→</span> <span class="aman">AMAN</span>
+  tanah &lt; 65 % selama 5 s, tanpa hujan
+  <span class="arrow">(histeresis, kalau tidak, dia berkedip)</span>
+
+<span class="bahaya">BAHAYA</span>
+  hanya lepas dengan tekan 3 s
+  tekan singkat membisukan buzzer 60 s
+
+<span class="fault">FAULT</span>
+  sensor di luar rentang, atau tidak
+  berubah 3 mV selama 5 menit <span class="arrow">→</span> blink 7 Hz
+  tidak pernah menutupi <span class="bahaya">BAHAYA</span> yang terkunci</pre>
+
+        <div class="cards" style="margin-top:22px">
+          <article class="card">
+            <h3>latensi, beserta hitungannya</h3>
+            <p>
+              <code>(N−1)·Ts + processing</code>. Tiga sampel pada 250 ms berarti 0,5 s, ditambah
+              satu sampel latensi loop: <b>0,75 s</b> kasus terburuk untuk alarm kemiringan, terhadap
+              spesifikasi 1,0 s. WASPADA menambahkan periode sampling sensor hujan 2 s dan mendarat
+              di <b>2,02 s</b> terhadap spesifikasi 3 s. Tick 500 ms membuat kasus kemiringan tepat
+              di batasnya, itu sebabnya loop berjalan pada 250 ms.
+            </p>
+          </article>
+          <article class="card">
+            <h3>bisukan bukan berarti reset</h3>
+            <p>
+              Buzzer-nya cukup keras untuk menyiksa satu kelas sepanjang sore, jadi tekanan singkat
+              membisukannya selama 60 s. Latch, lampu merah, dan statusnya tidak bergerak. Hanya
+              tekanan 3 s yang mengembalikan alat ke AMAN, karena orang yang menyatakan lereng aman
+              seharusnya orang yang memang bermaksud begitu.
+            </p>
+          </article>
+          <article class="card">
+            <h3>sensor mati itu gangguan, bukan “aman”</h3>
+            <p>
+              Pin ADC yang tercabut membaca derau, dan derau bisa terlihat seperti tanah kering. Jadi
+              bacaan di luar rentang, atau bacaan yang tidak berubah 3 mV selama lima menit, memicu
+              FAULT dengan pola kedip berbeda — sementara BAHAYA yang sudah terkunci tetap memakai
+              polanya sendiri, jadi sensor mati tidak bisa menyembunyikan lereng yang sedang bergerak.
+            </p>
+          </article>
+          <article class="card">
+            <h3>jaringannya cermin, bukan ketergantungan</h3>
+            <p>
+              Alat ini menyediakan access point WPA2 sendiri dan halaman pemantauan dengan riwayat 20
+              menit, jadi HP bisa memantaunya tanpa akun dan tanpa cloud. Web server berjalan di task
+              terpisah di core 0; mencabut Wi-Fi tidak mengubah apa pun pada loop alarm.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── papan ────────────────────────────────────────────────────────── -->
+    <section class="sec" id="papan" aria-labelledby="papan-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">03</span>
+          <div>
+            <h2 id="papan-h">papannya</h2>
+            <p class="sec__lead">Tiga batasan yang menentukan pinout sebelum ada satu baris kode.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Penempatan pin pada ESP32 DevKit V1</caption>
+            <thead>
+              <tr><th scope="col">gpio</th><th scope="col">sinyal</th><th scope="col">catatan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>34</td><td>probe tanah</td><td>kapasitif v2.0 di ADC1 — 2033 mV kering, 1255 mV jenuh</td></tr>
+              <tr><td>32</td><td>analog hujan</td><td>FC-37 di ADC1; board-nya diberi daya lewat GPIO13, 200 ms setiap 2 s</td></tr>
+              <tr><td>21 / 22</td><td>MPU6050</td><td>I²C 400 kHz, AD0 ke GND, alamat 0x68</td></tr>
+              <tr><td>25 / 26 / 27</td><td>LED</td><td>digital saja — ini pin ADC2, dan justru itu poinnya</td></tr>
+              <tr><td>14</td><td>buzzer</td><td>langsung dari pin; revisi ini tidak punya cabang transistor</td></tr>
+              <tr><td>4</td><td>tombol</td><td><code>INPUT_PULLUP</code>, active low — bisukan dan reset latch</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose" style="margin-top:26px">
+          <p>
+            <b>ADC2 mati begitu Wi-Fi menyala.</b> Semua kanal analog duduk di ADC1 (GPIO 32–39),
+            walaupun dua keluaran digital akan lebih praktis di pin sebelah. Ini kegagalan yang lolos
+            di meja kerja dan mati saat demo, jadi batasannya masuk ke tabel pin, bukan ke laporan
+            setelah kejadian. Pembacaan memakai <code>analogReadMilliVolts()</code>, bukan nilai
+            mentah, karena skala mentahnya tidak linear dan berbeda antar chip.
+          </p>
+          <p>
+            <b>Kemiringan dihitung relatif terhadap posisi saat boot.</b> MPU tidak terpasang rata di
+            maket lereng, jadi firmware menangkap vektor gravitasi selama dua detik saat dinyalakan
+            dan membandingkan terhadap itu. Nyalakan alat saat lereng diam; pergerakan 10° dari titik
+            itu adalah alarmnya. Alternatifnya adalah mengganjal sensornya sampai angkanya terlihat
+            benar.
+          </p>
+          <p>
+            <b>Board hujan diberi daya berselang, bukan dipolling terus.</b> Ia menyala dari sebuah
+            GPIO selama 200 ms setiap dua detik: board hujan kapasitif berkarat dan bergeser kalau
+            dibiarkan basah dan beraliran listrik terus, dan gatenya menghemat arus. Di sinilah angka
+            2,02 s untuk WASPADA berasal — angka nyata, bukan “di bawah dua detik” yang akan
+            dibantah oleh filter persistensinya sendiri.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── verifikasi ───────────────────────────────────────────────────── -->
+    <section class="sec" id="verifikasi" aria-labelledby="verifikasi-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">04</span>
+          <div>
+            <h2 id="verifikasi-h">verifikasi</h2>
+            <p class="sec__lead">Fungsi <code>loop()</code> yang asli, dikompilasi di PC dengan stub, sebelum ada komponen yang dibeli.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            <code>firmware/test/sim_main.cpp</code> menyertakan <code>lsau.ino</code> yang sebenarnya
+            dan mengganti Arduino, Wire, serta watchdog dengan stub: clock palsu, register MPU6050
+            palsu, dan tegangan ADC palsu. Test memajukan waktu secara manual lalu memeriksa mesin
+            statusnya. Itu membuat bug ambang dan histeresis terlihat dalam satu sore, bukan pukul dua
+            pagi sebelum tenggat — dan dari situlah angka latensi di atas ada.
+          </p>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:22px">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Hasil simulasi untuk firmware saat ini</caption>
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">pemeriksaan</th><th scope="col">hasil</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>boot berakhir di AMAN, MPU6050 ditemukan di I²C</td><td>lulus</td></tr>
+              <tr><td>02</td><td>WASPADA setelah tanah + hujan</td><td>2,02 s (spesifikasi ≤ 3 s)</td></tr>
+              <tr><td>03</td><td>BAHAYA setelah kemiringan ≥ 10°</td><td>0,75 s (spesifikasi ≤ 1,0 s)</td></tr>
+              <tr><td>04</td><td>BAHAYA tetap terkunci setelah kemiringan kembali</td><td>lulus</td></tr>
+              <tr><td>05</td><td>tekanan singkat membisukan, tidak mereset</td><td>lulus</td></tr>
+              <tr><td>06</td><td>tekanan 3 s melepas latch → AMAN</td><td>lulus</td></tr>
+              <tr><td>07</td><td>buzzer berbunyi selama BAHAYA</td><td>lulus</td></tr>
+              <tr><td>08</td><td>probe dicabut → gangguan, pola terlihat</td><td>lulus</td></tr>
+              <tr><td>09</td><td>gangguan tidak mematikan lampu BAHAYA yang terkunci</td><td>lulus</td></tr>
+              <tr><td>10</td><td>WASPADA tidak turun sebelum masa tahan hujan habis</td><td>lulus</td></tr>
+              <tr><td>11</td><td>WASPADA → AMAN setelah jendela pengeringan</td><td>lulus</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="aside">
+          14/14 pada run terakhir, dengan kasus gangguan dan latch digabung ke satu baris di atas.
+          Yang tidak bisa dibuktikan simulasi: nilai ambang sebenarnya, tekanan suara, ketahanan
+          terhadap cipratan, dan perilaku tanah sungguhan. Itu semua uji meja — angka uji mejanya
+          belum diterbitkan di tulisan ini, dan berpura-pura sebaliknya justru hal yang proyek ini
+          hindari.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── penyimpangan ─────────────────────────────────────────────────── -->
+    <section class="sec" id="penyimpangan" aria-labelledby="penyimpangan-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">05</span>
+          <div>
+            <h2 id="penyimpangan-h">yang tidak dilakukan versi ini</h2>
+            <p class="sec__lead">Dokumen desainnya revisi A, firmware-nya revisi C. Setiap selisih ada harganya.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Desain revisi A dibanding yang benar-benar dibangun</caption>
+            <thead>
+              <tr><th scope="col">—</th><th scope="col">direncanakan</th><th scope="col">dibangun</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>dua probe tanah, logika gradien</td><td>satu probe — gradien butuh dua probe berjarak 10 cm dan lereng yang cukup dalam untuk berarti</td></tr>
+              <tr><td>2</td><td>baterai, panel surya, charger TP4056</td><td>terikat USB, tanpa sel; power bank cukup untuk demo</td></tr>
+              <tr><td>3</td><td>pembagi tegangan rel di GPIO39, <code>F_VBAT</code></td><td>tidak ada — rel diperiksa manual dengan USB power meter</td></tr>
+              <tr><td>4</td><td>SW-520D + 2N7000: alarm tetap berbunyi walau MCU mati</td><td>dibatalkan, komponennya tidak dibeli — <b>kontroler mati berarti senyap, dan laporan menyebutkannya</b></td></tr>
+              <tr><td>5</td><td>heartbeat MQTT ke Home Assistant saya</td><td>access point lokal dan halaman web, tanpa broker</td></tr>
+              <tr><td>6</td><td>kemiringan absolut 15°</td><td>10° dari posisi boot, karena MPU tidak terpasang rata</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose" style="margin-top:26px">
+          <p>
+            Baris 4 yang paling penting. Alarm yang satu-satunya jalur ke buzzer melewati
+            mikrokontroler akan gagal justru saat dibutuhkan: ketika alatnya terhantam atau tertimbun.
+            Perbaikannya lima ribu rupiah komponen — saklar getar lewat transistor, langsung ke
+            buzzer, tanpa kode di jalurnya — dan itu tidak dikerjakan, jadi kalimat jujur di laporan
+            adalah bahwa revisi ini senyap kalau kontrolernya mati. Alarm senyap yang disangka “semua
+            aman” adalah mode kegagalan terburuk sebuah alarm, dan itu ditulis, bukan diselipkan ke
+            “pengembangan selanjutnya”.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── biaya ────────────────────────────────────────────────────────── -->
+    <section class="sec" id="biaya" aria-labelledby="biaya-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">06</span>
+          <div>
+            <h2 id="biaya-h">biaya</h2>
+            <p class="sec__lead">Struk, bukan perkiraan. Plafonnya Rp1.000.000 untuk satu tim.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Pengeluaran aktual untuk unit ini</caption>
+            <thead>
+              <tr><th scope="col">rp</th><th scope="col">komponen</th><th scope="col">alasannya</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>75.000</td><td>ESP32 DevKit V1</td><td>Wi-Fi dibutuhkan untuk halaman pemantauan; ADC1 punya cukup kanal</td></tr>
+              <tr><td>35.000</td><td>MPU6050 GY-521</td><td>kemiringan dan getaran dari satu komponen I²C</td></tr>
+              <tr><td>15.000</td><td>probe tanah kapasitif v2.0</td><td>tanpa elektroda terbuka yang terendam berhari-hari</td></tr>
+              <tr><td>13.500</td><td>board hujan FC-37</td><td>keluaran analog, dan cukup murah untuk dianggap habis pakai</td></tr>
+              <tr><td>12.000</td><td>modul LED traffic light</td><td>tiga status, satu komponen, tanpa hitung resistor di malam hari</td></tr>
+              <tr><td>11.000</td><td>kabel jumper</td><td></td></tr>
+              <tr><td>6.000</td><td>modul tombol tekan</td><td>bisukan dan reset latch</td></tr>
+              <tr><td>3.500</td><td>buzzer aktif</td><td>bisa langsung dari pin</td></tr>
+              <tr><td>0</td><td>enclosure</td><td>kotak bekas dan stik es krim yang sudah ada di rumah</td></tr>
+              <tr><td>171.000</td><td>total, sesuai yang dibangun</td><td>di bawah plafon sebesar Rp829.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="aside">
+          Enclosure dan maket lereng dibuat oleh kelompok; firmware, elektronika, kalibrasi, dan
+          dokumentasi ini pekerjaan saya. Tugas kuliah AZK1EAB3 di Telkom University, diterbitkan
+          setelah presentasi. Repositori tetap privat sampai angka uji meja yang tersisa dan laporannya
+          direvisi — kode tersedia atas permintaan.
+        </p>
+
+        <nav class="postfoot" aria-label="Catatan lain">
+          <a href="/id/notes/">← semua catatan</a>
+          <a href="/notes/lsau.html" hreflang="en" lang="en">read this in English →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span aria-hidden="true">$ </span>exit 0</p>
+      <p>HTML, CSS, dan skrip kecil ditulis tangan. Tanpa framework, tanpa analytics, tanpa CDN.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

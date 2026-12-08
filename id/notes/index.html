@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Catatan — tulisan dari lab | yukisan.tech</title>
+  <meta name="description" content="Tulisan panjang: alarm lereng yang mengakui batasnya, pemutar anime dengan subtitle per kata, dan empat temuan dari audit homelab saya sendiri.">
+  <meta name="author" content="Yusuf Aiva Yuki">
+  <meta name="theme-color" content="#080b0f">
+  <link rel="canonical" href="https://yukisan.tech/id/notes/">
+  <link rel="alternate" hreflang="en" href="https://yukisan.tech/notes/">
+  <link rel="alternate" hreflang="id" href="https://yukisan.tech/id/notes/">
+  <link rel="alternate" hreflang="x-default" href="https://yukisan.tech/notes/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catatan — tulisan dari lab">
+  <meta property="og:description" content="Alarm lereng yang mengakui batasnya, pemutar subtitle Jepang yang memecah kata, dan empat temuan dari audit homelab sendiri.">
+  <meta property="og:url" content="https://yukisan.tech/id/notes/">
+  <meta property="og:site_name" content="yukisan.tech">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("yuki:theme"); } catch (e) { /* private mode */ }
+      if (theme !== "light" && theme !== "dark") {
+        var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
+        theme = mq && mq.matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <noscript><style>.theme { display: none !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">lewati ke isi</a>
+
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a class="brand" href="/id/" aria-label="Yusuf Aiva Yuki — halaman utama">
+        <span class="brand__prompt" aria-hidden="true">yuki@homelab</span><span class="brand__path">:~$</span><span class="brand__cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Bagian">
+        <a href="/id/#tentang"><span aria-hidden="true">~/</span>tentang</a>
+        <a href="/id/#layanan"><span aria-hidden="true">~/</span>layanan</a>
+        <a href="/id/#tamu"><span aria-hidden="true">~/</span>tamu</a>
+        <a href="/id/#perangkat"><span aria-hidden="true">~/</span>perangkat</a>
+        <a href="/id/notes/" aria-current="true"><span aria-hidden="true">~/</span>catatan</a>
+        <a href="/id/#kontak"><span aria-hidden="true">~/</span>kontak</a>
+      </nav>
+      <div class="lang" aria-label="Language / Bahasa">
+        <a href="/notes/" lang="en" hreflang="en">en</a>
+        <span aria-current="true" lang="id">id</span>
+      </div>
+      <button class="theme" id="theme" type="button" aria-label="Ganti tema warna, sekarang gelap">
+        <span class="theme__key" aria-hidden="true">tema</span>
+        <span class="theme__value" id="theme-value">gelap</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="post-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/id/">~</a> / catatan</p>
+        <p class="eyebrow"><span class="eyebrow__sign" aria-hidden="true">$</span> ls -1 catatan/</p>
+        <h1>Tulisan dari lab</h1>
+        <p class="hero__lead">
+          Versi panjang dari catatan pendek di halaman depan: apa yang dibangun, apa yang rusak, dan
+          angka yang membuktikan itu jalan. Semuanya proyek yang benar-benar saya jalankan, lengkap
+          dengan bagian yang salah.
+        </p>
+      </div>
+    </section>
+
+    <section class="sec" id="semua" aria-labelledby="semua-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">01</span>
+          <div>
+            <h2 id="semua-h">semua catatan</h2>
+            <p class="sec__lead">Terbaru dulu. Tanpa newsletter, tanpa komentar, tanpa pelacakan.</p>
+          </div>
+        </div>
+
+        <ol class="postlist">
+          <li>
+            <a href="/id/notes/lsau.html">
+              <span class="postlist__k">lsau · id</span>
+              <div>
+                <h2>Alarm lereng yang tidak mengaku bisa memprediksi</h2>
+                <p>
+                  Alarm ESP32 untuk tebing jalan di Agam, Sumatera Barat, dibangun untuk jendela
+                  longsor susulan saat tim masih bekerja di bawah lereng. Latch tiga tingkat, pin
+                  analog di ADC1 karena ADC2 mati bersama Wi-Fi, firmware diuji di PC sebelum ada
+                  yang disolder — dan empat klaim yang sengaja tidak dibuat.
+                </p>
+                <p class="postlist__m">esp32 · tugas kuliah · Rp171.000 suku cadang</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="/notes/kotoba.html">
+              <span class="postlist__k">kotoba · en</span>
+              <div>
+                <h2>The subtitle split into words you can tap</h2>
+                <p>
+                  Pemutar anime dengan subtitle interlinear: bahasa Jepang, satu arti Inggris per
+                  kata, lalu kalimat penerjemahnya. Pekerjaan sulitnya memilih arti yang mana — また
+                  itu “again”, bukan “groin” — plus bug ffmpeg yang membuat deteksi bahasa menolak
+                  track Jepang yang sebenarnya baik.
+                </p>
+                <p class="postlist__m">tulisan ini dalam bahasa Inggris · flask · fugashi · jmdict</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="/notes/homelab.html">
+              <span class="postlist__k">homelab · en</span>
+              <div>
+                <h2>The homelab, and the four things that were wrong</h2>
+                <p>
+                  Sepuluh guest di satu node Proxmox, dan empat temuan yang baru muncul setelah
+                  diuji dari host lain: Frigate yang tidak menegakkan autentikasi, Home Assistant
+                  yang menyerahkan 255 entitas ke user standar, token Proxmox dengan 47 privilege,
+                  dan ISP yang diam-diam menyadap DNS.
+                </p>
+                <p class="postlist__m">tulisan ini dalam bahasa Inggris · proxmox · openwrt · frigate</p>
+              </div>
+            </a>
+          </li>
+        </ol>
+
+        <p class="aside">
+          Temuan yang lebih pendek ada di halaman depan di bagian <a href="/id/#catatan">~/catatan</a>.
+          Kode untuk tulisan homelab publik; repositori tugas kuliah tetap privat sampai direvisi.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span aria-hidden="true">$ </span>exit 0</p>
+      <p>HTML, CSS, dan skrip kecil ditulis tangan. Tanpa framework, tanpa analytics, tanpa CDN.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
