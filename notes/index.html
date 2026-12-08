@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Notes — write-ups from the lab | yukisan.tech</title>
+  <meta name="description" content="Longer write-ups: a landslide alarm that admits what it cannot do, an anime player with word-split subtitles, and the four things wrong in my own homelab.">
+  <meta name="author" content="Yusuf Aiva Yuki">
+  <meta name="theme-color" content="#080b0f">
+  <link rel="canonical" href="https://yukisan.tech/notes/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Notes — write-ups from the lab">
+  <meta property="og:description" content="A landslide alarm that admits its limit, a Japanese subtitle player that splits words, and the four findings that came out of auditing my own homelab.">
+  <meta property="og:url" content="https://yukisan.tech/notes/">
+  <meta property="og:site_name" content="yukisan.tech">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("yuki:theme"); } catch (e) { /* private mode */ }
+      if (theme !== "light" && theme !== "dark") {
+        var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
+        theme = mq && mq.matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <noscript><style>.theme { display: none !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a class="brand" href="/" aria-label="Yusuf Aiva Yuki — home">
+        <span class="brand__prompt" aria-hidden="true">yuki@homelab</span><span class="brand__path">:~$</span><span class="brand__cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="/#about"><span aria-hidden="true">~/</span>about</a>
+        <a href="/#services"><span aria-hidden="true">~/</span>services</a>
+        <a href="/#guests"><span aria-hidden="true">~/</span>guests</a>
+        <a href="/#hardware"><span aria-hidden="true">~/</span>hardware</a>
+        <a href="/notes/" aria-current="true"><span aria-hidden="true">~/</span>notes</a>
+        <a href="/#contact"><span aria-hidden="true">~/</span>contact</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Toggle colour theme, currently dark">
+        <span class="theme__key" aria-hidden="true">theme</span>
+        <span class="theme__value" id="theme-value">dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="post-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">~</a> / notes</p>
+        <p class="eyebrow"><span class="eyebrow__sign" aria-hidden="true">$</span> ls -1 notes/</p>
+        <h1>Write-ups from the lab</h1>
+        <p class="hero__lead">
+          The long version of the short notes on the front page: what was built, what broke, and the
+          number that proves it works. Each one is a project I actually run, with the parts I got
+          wrong left in.
+        </p>
+      </div>
+    </section>
+
+    <section class="sec" id="all" aria-labelledby="all-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">01</span>
+          <div>
+            <h2 id="all-h">all notes</h2>
+            <p class="sec__lead">Newest first. No newsletter, no comments, no tracking.</p>
+          </div>
+        </div>
+
+        <ol class="postlist">
+          <li>
+            <a href="/notes/homelab.html">
+              <span class="postlist__k">homelab</span>
+              <div>
+                <h2>The homelab, and the four things that were wrong</h2>
+                <p>
+                  Ten guests on one Proxmox node, and the four findings that only appeared once I
+                  tested the setup from another host: Frigate enforcing no auth, Home Assistant
+                  handing a standard user all 255 entities, a Proxmox token with 47 privileges, and
+                  an ISP quietly intercepting DNS.
+                </p>
+                <p class="postlist__m">proxmox · openwrt · frigate · home assistant</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="/notes/kotoba.html">
+              <span class="postlist__k">kotoba</span>
+              <div>
+                <h2>The subtitle split into words you can tap</h2>
+                <p>
+                  An anime player with interlinear subtitles: Japanese, one English gloss per word,
+                  then the translator’s line. The interesting work is choosing <em>which</em> gloss —
+                  また is “again”, not “groin” — and the ffmpeg bug that made the language detector
+                  reject a perfectly good Japanese track.
+                </p>
+                <p class="postlist__m">flask · sqlite · fugashi · jmdict</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="/notes/lsau.html">
+              <span class="postlist__k">lsau</span>
+              <div>
+                <h2>A slope alarm that does not claim to predict</h2>
+                <p>
+                  An ESP32 alarm for a road cutting in Agam, West Sumatra, built for the afterslide
+                  window when crews are standing under the slope. Three-level latch, analog pinned to
+                  ADC1 because ADC2 dies with Wi-Fi, firmware tested on a PC before anything was
+                  soldered — and four claims it deliberately refuses to make.
+                </p>
+                <p class="postlist__m">esp32 · course project · Rp171,000 in parts</p>
+              </div>
+            </a>
+          </li>
+        </ol>
+
+        <p class="aside">
+          Shorter findings live on the front page under <a href="/#notes">~/notes</a>. Code for the
+          homelab write-ups is public; the coursework repository stays private until it is revised.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span aria-hidden="true">$ </span>exit 0</p>
+      <p>Hand-written HTML, CSS and a small script. No framework, no analytics, no CDN.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

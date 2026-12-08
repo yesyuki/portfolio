@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Kotoba — subtitles split per word | yukisan.tech</title>
+  <meta name="description" content="A local anime player where the Japanese subtitle is split into tappable words with one English gloss under each, looked up offline in JMdict — and why picking the right gloss is the hard part.">
+  <meta name="author" content="Yusuf Aiva Yuki">
+  <meta name="theme-color" content="#080b0f">
+  <link rel="canonical" href="https://yukisan.tech/notes/kotoba.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kotoba — subtitles split per word">
+  <meta property="og:description" content="Interlinear subtitles for watching anime in Japanese: per-word glosses from an offline JMdict, and the three rules that stop a gloss from being wrong.">
+  <meta property="og:url" content="https://yukisan.tech/notes/kotoba.html">
+  <meta property="og:site_name" content="yukisan.tech">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("yuki:theme"); } catch (e) { /* private mode */ }
+      if (theme !== "light" && theme !== "dark") {
+        var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
+        theme = mq && mq.matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <noscript><style>.theme { display: none !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a class="brand" href="/" aria-label="Yusuf Aiva Yuki — home">
+        <span class="brand__prompt" aria-hidden="true">yuki@homelab</span><span class="brand__path">:~$</span><span class="brand__cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="/#about"><span aria-hidden="true">~/</span>about</a>
+        <a href="/#services"><span aria-hidden="true">~/</span>services</a>
+        <a href="/#guests"><span aria-hidden="true">~/</span>guests</a>
+        <a href="/#hardware"><span aria-hidden="true">~/</span>hardware</a>
+        <a href="/notes/"><span aria-hidden="true">~/</span>notes</a>
+        <a href="/#contact"><span aria-hidden="true">~/</span>contact</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Toggle colour theme, currently dark">
+        <span class="theme__key" aria-hidden="true">theme</span>
+        <span class="theme__value" id="theme-value">dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="post-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/notes/">notes</a> / kotoba</p>
+        <p class="eyebrow"><span class="eyebrow__sign" aria-hidden="true">$</span> cat notes/kotoba.md</p>
+        <h1>Kotoba: the subtitle split into words you can tap</h1>
+        <p class="hero__lead">
+          Watching anime with Japanese subtitles usually means pausing, typing a word into a
+          dictionary, and losing the scene. Kotoba is a local player that splits the subtitle into
+          words, puts one English gloss under each of them, and lets you tap any word for the full
+          entry — offline, no account, no API key.
+        </p>
+        <p class="post-meta">
+          <span><b>stack</b> Flask · SQLite · fugashi</span>
+          <span><b>code</b> ~1,700 lines</span>
+          <span><b>dictionary</b> 219k entries, local</span>
+          <span><b>tests</b> 25 passing</span>
+          <span><b>status</b> in use, still building</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="sec" id="problem" aria-labelledby="problem-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">01</span>
+          <div>
+            <h2 id="problem-h">the problem</h2>
+            <p class="sec__lead">Reading English fast is not studying Japanese.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            With two subtitle tracks on screen, the eye rides the English line and the audio becomes
+            background. With one Japanese line, understanding stalls on a single unknown word and the
+            scene moves on without you. Both are worse than they need to be, because the information
+            you are missing sits in a dictionary that could be right there.
+          </p>
+          <p>
+            So the subtitle is three layers instead of two: Japanese on top, <b>one English word under
+            every Japanese word</b>, and the translator’s sentence at the bottom. The middle line is
+            the whole point — it is column-aligned, so you read the sentence in the order Japanese
+            builds it instead of mapping it onto English word order.
+          </p>
+        </div>
+
+        <div class="sample" aria-label="Example of an interlinear subtitle">
+          <div class="sample__row">
+            <span class="sample__w"><span class="sample__ja" lang="ja">夢</span><span class="sample__gl">dream</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">って</span><span class="sample__gl">quot.</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">あの</span><span class="sample__gl">that</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">塔</span><span class="sample__gl">tower</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">の</span><span class="sample__gl">of</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">夢</span><span class="sample__gl">dream</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">か？</span><span class="sample__gl">?</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">また</span><span class="sample__gl">again</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">同じ</span><span class="sample__gl">same</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">夢</span><span class="sample__gl">dream</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">を</span><span class="sample__gl">obj.</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">見た</span><span class="sample__gl">saw</span></span>
+            <span class="sample__w"><span class="sample__ja" lang="ja">のか？</span><span class="sample__gl">?</span></span>
+          </div>
+          <p class="sample__en">Dreams? The one about that tower? You had the same dream again?</p>
+        </div>
+
+        <p class="aside">
+          The gloss line is the default. <code>1:1</code> in the top bar turns it off when you just
+          want to watch. Furigana is per-morpheme and toggles separately, so 食べ gets たべ and not a
+          guess spread across the whole word.
+        </p>
+      </div>
+    </section>
+
+    <section class="sec" id="gloss" aria-labelledby="gloss-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">02</span>
+          <div>
+            <h2 id="gloss-h">picking one gloss is the hard part</h2>
+            <p class="sec__lead">JMdict gives you every sense of every homograph. The subtitle needs exactly one word.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3>inflected words resolve through the lemma, grammar resolves by surface</h3>
+            <p>
+              見た has to read “to see” — that is 見る, the dictionary form. But ん must read “expl.”,
+              because its lemma is の, whose gloss is “of”, which is a different word doing a
+              different job. The lookup path splits on exactly that, and a small curated override can
+              beat the dictionary outright (し → “do”, not 為る → “to become”).
+            </p>
+          </article>
+          <article class="card">
+            <h3>score candidates by part of speech, then by commonness</h3>
+            <p>
+              Without the POS score, kana-only words land on the most famous homograph: また becomes
+              股, “groin”, and こと becomes the thirteen-stringed instrument. Token POS is mapped to
+              JMdict tags, the matching entry wins, and commonness only breaks ties. That one rule
+              fixed most of the nonsense in the gloss line.
+            </p>
+          </article>
+          <article class="card">
+            <h3>particles need a curated map, not a dictionary</h3>
+            <p>
+              JMdict’s entry for は is a paragraph about topic markers, not a word you can put under
+              a subtitle. About sixty particles and auxiliaries have hand-written glosses — は
+              “topic”, を “object”, た “past”, てる “-ing” — and those values beat any lookup.
+            </p>
+          </article>
+          <article class="card">
+            <h3>gloss once per episode, never per request</h3>
+            <p>
+              An episode is about 1,200 unique terms. They are resolved in one batch when the episode
+              is processed and cached next to the subtitles, so playback does zero dictionary work.
+              Tokenising itself is ~0.3 ms per line; ffmpeg is always the slow part.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="bug" aria-labelledby="bug-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">03</span>
+          <div>
+            <h2 id="bug-h">the bug that rejected the Japanese track</h2>
+            <p class="sec__lead">ffmpeg made the language detection lie, and the error message blamed the file.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Track selection decides “is this the Japanese subtitle?” by counting kana and kanji
+            against latin letters per line. It reported a ratio of 0.45 on a file that was plainly
+            Japanese, so the track was discarded and every episode failed with “no Japanese subtitle
+            track”.
+          </p>
+          <p>
+            The cause was one layer down: converting ASS to SRT through ffmpeg wraps every line in
+            <code>&lt;font face="…"&gt;</code> tags. Those latin characters are real text in the
+            string, so the kana-to-latin count was measuring the markup, not the dialogue. The fix is
+            to strip tags and unescape entities <em>before</em> detection — order matters, and it
+            cost an evening to learn that the detection step was never wrong about the data it was
+            given.
+          </p>
+          <p>
+            The related trap is assuming one subtitle line maps to one cue in the other language.
+            Timings drift, so cues are merged many-to-many by overlap, with a nearest-cue fallback
+            inside 1.2 seconds. Sidecar files need the same care:
+            <code>ep01.ja.srt</code> and <code>ep01.en.srt</code> are grouped into one episode,
+            otherwise the English half registers as a separate episode and fails on its own.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="phone" aria-labelledby="phone-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">04</span>
+          <div>
+            <h2 id="phone-h">and then it has to work on a phone</h2>
+            <p class="sec__lead">Three stacked lines cover the entire picture.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            On a laptop the interlinear caption overlays the video and reads fine. At 620 px and
+            below it would cover the whole frame, so on phones the caption moves <b>below</b> the
+            video and scrolls with the page — and in text-only mode the video element is hidden
+            entirely, because an empty black box still reserves half the screen.
+          </p>
+          <p>
+            Following the current line has its own trap: <code>scrollIntoView</code> scrolls the page
+            too, so on a phone the video disappears upward as the dialogue advances. The line list
+            gets a <code>scrollTo</code> computed from element rectangles instead, which touches only
+            the list.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="next" aria-labelledby="next-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">05</span>
+          <div>
+            <h2 id="next-h">what works, and what does not yet</h2>
+            <p class="sec__lead">The honest status board.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Feature status</caption>
+            <thead>
+              <tr><th scope="col">—</th><th scope="col">piece</th><th scope="col">state</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>player, per-line alignment, resume</td><td>works</td></tr>
+              <tr><td>02</td><td>track picking from mkv or sidecars</td><td>works, after the font-tag fix</td></tr>
+              <tr><td>03</td><td>offline dictionary, 219k entries</td><td>works, no network at runtime</td></tr>
+              <tr><td>04</td><td>per-word glosses and furigana</td><td>works; particles are curated by hand</td></tr>
+              <tr><td>05</td><td>word bank with the source line, CSV for Anki</td><td>works</td></tr>
+              <tr><td>06</td><td>review queue for the words I had to look up</td><td><span class="wip">next</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="aside">
+          Runs as a systemd user unit on the LAN, on port 9122 — no root, no container. 25 tests drive
+          the pipeline and the HTTP flow with real subtitle text. The dictionary is JMdict and
+          kanjidic2 (CC BY-SA 4.0, EDRDG) in a 71 MB SQLite file built once by a streaming importer.
+        </p>
+
+        <nav class="postfoot" aria-label="More notes">
+          <a href="/notes/lsau.html">← previous: lsau</a>
+          <a href="/notes/homelab.html">next: the homelab that keeps breaking →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span aria-hidden="true">$ </span>exit 0</p>
+      <p>Hand-written HTML, CSS and a small script. No framework, no analytics, no CDN.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

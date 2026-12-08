@@ -380,18 +380,18 @@
             <p>
               A three-level warning unit for a road cutting on the Sungai Landia provincial road in
               Agam, West Sumatra, where an afterslide once stopped the excavator clearing the first
-              one. ESP32, two soil-moisture probes, an MPU6050 for tilt and vibration, a rain sensor,
-              a latched alarm that only staff can reset.
+              one. ESP32, one capacitive soil probe, an MPU6050 for tilt and vibration, a rain board,
+              a latched alarm that only a person can reset.
             </p>
             <ul>
               <li><b>Honest about its limit:</b> the tilt trigger is post-onset. It protects cleanup
                 crews during afterslides; it does not predict the first failure.</li>
               <li><b>Analog on ADC1 only</b> — ADC2 dies the moment Wi-Fi comes up, so the channels
                 were assigned around that instead of debugged after.</li>
-              <li><b>Power before purchase:</b> 7.7 Wh usable works out to 30–40 h at idle, which is
-                what set the solar panel and buffer size.</li>
+              <li><b>Tested before it was built:</b> the real firmware runs on a PC against a fake
+                clock and fake sensors — 14 cases, including the latch and a disconnected probe.</li>
             </ul>
-            <p class="card__meta">Agam, West Sumatra · ESP32 · 30–40 h on battery</p>
+            <p class="card__meta">Agam, West Sumatra · ESP32 · Rp171,000 in parts · <a href="/notes/lsau.html">case study →</a></p>
           </article>
 
           <article class="card">
@@ -442,7 +442,7 @@
           <span class="sec__index" aria-hidden="true">05</span>
           <div>
             <h2 id="notes-h">notes</h2>
-            <p class="sec__lead">The part of the lab worth publishing. Full write-ups in the repo.</p>
+            <p class="sec__lead">The part of the lab worth publishing. Long versions in <a href="/notes/">notes</a>.</p>
           </div>
         </div>
 
@@ -481,8 +481,10 @@
         </ol>
 
         <p class="aside">
-          Longer versions, with the commands and the mistakes:
-          <a href="https://github.com/yesyuki/homelab" target="_blank" rel="noopener noreferrer">github.com/yesyuki/homelab ↗</a>
+          Three longer write-ups, with the numbers and the mistakes:
+          <a href="/notes/">homelab · kotoba · lsau →</a>
+          The homelab notes also live in
+          <a href="https://github.com/yesyuki/homelab" target="_blank" rel="noopener noreferrer">github.com/yesyuki/homelab ↗</a>.
         </p>
       </div>
     </section>

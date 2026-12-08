@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>The homelab, and the four things that were wrong | yukisan.tech</title>
+  <meta name="description" content="One Proxmox node, ten guests, a hardened router — and the four security findings that came out of testing it instead of trusting it: Frigate auth, Home Assistant permissions, Proxmox tokens, ISP DNS.">
+  <meta name="author" content="Yusuf Aiva Yuki">
+  <meta name="theme-color" content="#080b0f">
+  <link rel="canonical" href="https://yukisan.tech/notes/homelab.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The homelab, and the four things that were wrong">
+  <meta property="og:description" content="What runs on one Proxmox node, and the four findings that only showed up when I checked from another host instead of reading my own config.">
+  <meta property="og:url" content="https://yukisan.tech/notes/homelab.html">
+  <meta property="og:site_name" content="yukisan.tech">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("yuki:theme"); } catch (e) { /* private mode */ }
+      if (theme !== "light" && theme !== "dark") {
+        var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
+        theme = mq && mq.matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <noscript><style>.theme { display: none !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a class="brand" href="/" aria-label="Yusuf Aiva Yuki — home">
+        <span class="brand__prompt" aria-hidden="true">yuki@homelab</span><span class="brand__path">:~$</span><span class="brand__cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="/#about"><span aria-hidden="true">~/</span>about</a>
+        <a href="/#services"><span aria-hidden="true">~/</span>services</a>
+        <a href="/#guests"><span aria-hidden="true">~/</span>guests</a>
+        <a href="/#hardware"><span aria-hidden="true">~/</span>hardware</a>
+        <a href="/notes/"><span aria-hidden="true">~/</span>notes</a>
+        <a href="/#contact"><span aria-hidden="true">~/</span>contact</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Toggle colour theme, currently dark">
+        <span class="theme__key" aria-hidden="true">theme</span>
+        <span class="theme__value" id="theme-value">dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="post-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/notes/">notes</a> / homelab</p>
+        <p class="eyebrow"><span class="eyebrow__sign" aria-hidden="true">$</span> cat notes/homelab.md</p>
+        <h1>The homelab, and the four things that were wrong</h1>
+        <p class="hero__lead">
+          One Proxmox node, ten guests, two cameras, and a router I can explain line by line. The
+          services are not the interesting part — the interesting part is what I found when I stopped
+          trusting my own configuration and started testing it from another machine.
+        </p>
+        <p class="post-meta">
+          <span><b>platform</b> Proxmox VE, Debian, systemd</span>
+          <span><b>guests</b> 10</span>
+          <span><b>network</b> OpenWrt, VLAN-segmented</span>
+          <span><b>since</b> before university</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="sec" id="what" aria-labelledby="what-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">01</span>
+          <div>
+            <h2 id="what-h">what actually runs</h2>
+            <p class="sec__lead">Everything here is used by someone in the house, or it gets deleted.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Guests on the Proxmox node</caption>
+            <thead>
+              <tr><th scope="col">kind</th><th scope="col">guest</th><th scope="col">job</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>vm</td><td>home-assistant</td><td>two ACs, two cameras, a dashboard per person</td></tr>
+              <tr><td>ct</td><td>frigate</td><td>NVR: 30 days continuous, 14 days of motion, 2 cameras</td></tr>
+              <tr><td>ct</td><td>immich</td><td>photo library, phone uploads, nothing in a cloud</td></tr>
+              <tr><td>ct</td><td>nginx-proxy-manager</td><td>one place for hostnames and certificates</td></tr>
+              <tr><td>ct</td><td>media</td><td>the household’s films and series</td></tr>
+              <tr><td>ct</td><td>pixelfed</td><td>a photo feed I host myself</td></tr>
+              <tr><td>ct</td><td>bookorbit</td><td>book and document shelf</td></tr>
+              <tr><td>ct</td><td>myspeed</td><td>internet speed history — to argue with the ISP with data</td></tr>
+              <tr><td>ct</td><td>pufferpanel</td><td>game server control</td></tr>
+              <tr><td>unit</td><td>portal, stockroom, kotoba</td><td>small Python services as systemd <em>user</em> units</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose" style="margin-top:26px">
+          <p>
+            Two rules keep this from becoming a museum. Anything nobody uses in a month is deleted,
+            and anything that runs as a systemd user unit has no root, no container, and no
+            dependency tree to rebuild after an update. Frigate runs CPU detection on purpose — two
+            low-frame-rate cameras fit in the CPU budget, so there is no Coral to buy and no GPU to
+            pass through. That is a constraint I accepted, not a virtue.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="wrong" aria-labelledby="wrong-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">02</span>
+          <div>
+            <h2 id="wrong-h">the four findings</h2>
+            <p class="sec__lead">Each one was “configured correctly” until something asked it for data.</p>
+          </div>
+        </div>
+
+        <div class="audit">
+          <h3><span aria-hidden="true">$ </span>what testing found</h3>
+          <ol>
+            <li>
+              <b>“Auth enabled” enforced nothing.</b> Frigate answered <code>/api/config</code>,
+              <code>/api/events</code> and 30 days of recordings with no credentials from any host on
+              the LAN — auth was on, but with no roles defined it had nothing to enforce. Every phone
+              and guest laptop could pull camera footage.
+            </li>
+            <li>
+              <b>Home Assistant has no per-user entity permissions.</b> The ask was “one person, one
+              air conditioner”. A standard user pulled all 255 entities from <code>/api/states</code>,
+              cameras included. Admin-only <em>commands</em> are blocked properly; entity control is
+              not. Per-user dashboards with conditional cards are good interface design and not a
+              security boundary.
+            </li>
+            <li>
+              <b>A Proxmox API token is root with a shorter password.</b> With privilege separation
+              off it carried 47 privileges, including allocate, delete and migrate. Tokens now live in
+              one <code>600</code> file per consumer, read at runtime, so revoking one breaks exactly
+              one thing.
+            </li>
+            <li>
+              <b>The ISP was intercepting DNS.</b> Querying a resolver directly from the WAN side
+              showed answers that did not belong to the resolver I had configured. The router now uses
+              DNS over HTTPS, and the proof is that the answers changed to come from the resolver I
+              chose.
+            </li>
+          </ol>
+        </div>
+
+        <p class="aside">
+          The common thread: a config file saying <code>enabled: true</code> is a claim, not evidence.
+          Every one of these was found by curling the API from a different host, or by logging in as
+          the restricted user and asking for what they should not have.
+        </p>
+      </div>
+    </section>
+
+    <section class="sec" id="dns" aria-labelledby="dns-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">03</span>
+          <div>
+            <h2 id="dns-h">the DNS one is worth telling properly</h2>
+            <p class="sec__lead">Because “my DNS is slow” is the symptom, and interception is the cause.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            Latency to a well-known resolver was consistently worse than it should have been, and
+            some answers looked stale. It is easy to blame the upstream resolver and move on. The
+            sequence that actually settled it was three steps: query the resolver from inside the
+            LAN, then query it from the WAN side of the router, then compare the answers and the
+            round-trip times. Two different answers for one question means the packet is not reaching
+            the resolver you asked for.
+          </p>
+          <p>
+            The fix is mundane — DoH from the router, so the query leaves the network inside TLS and
+            the ISP has nothing readable to redirect. The useful part is the evidence: after the
+            change, the answers came from the resolver I configured and the latency matched the
+            resolver’s own published numbers. Without that before-and-after, I would have “fixed” DNS
+            by switching resolvers and learned nothing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="rules" aria-labelledby="rules-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">04</span>
+          <div>
+            <h2 id="rules-h">the rules I keep</h2>
+            <p class="sec__lead">Cheap to follow, expensive to skip.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3>test as the other person</h3>
+            <p>
+              Permissions are verified by acting as the restricted user, not by reading the setting.
+              Curl from another host. Pull the endpoint they should not reach. “I set the flag” is
+              not evidence, and a dashboard is not a firewall.
+            </p>
+          </article>
+          <article class="card">
+            <h3>a TCP connect is the health check</h3>
+            <p>
+              A reverse proxy answering 200 does not mean the app behind it is alive. The portal
+              opens a socket to <code>host:port</code> with a 1.5 s timeout, so a dead container
+              behind a healthy proxy reads as dead.
+            </p>
+          </article>
+          <article class="card">
+            <h3>standard library is a dependency choice</h3>
+            <p>
+              The portal is Python 3.13 stdlib only: no pip, no CDN, no supply chain, and it renders
+              fully with the internet down — which is when a status page matters. Not always the
+              right call, but “does this need a framework at all?” has saved more evenings than any
+              framework.
+            </p>
+          </article>
+          <article class="card">
+            <h3>persist a generated secret before using it</h3>
+            <p>
+              A script that creates an account and crashes before writing the password down has
+              created an unrecoverable account — the server only keeps a hash. Write the credential
+              file first, print second, continue third.
+            </p>
+          </article>
+        </div>
+
+        <p class="aside">
+          Longer versions, with the commands and the mistakes, live in the public repo:
+          <a href="https://github.com/yesyuki/homelab" target="_blank" rel="noopener noreferrer">github.com/yesyuki/homelab ↗</a>.
+          Sanitised — no real addresses, hostnames or tokens.
+        </p>
+
+        <nav class="postfoot" aria-label="More notes">
+          <a href="/notes/kotoba.html">← previous: kotoba</a>
+          <a href="/notes/">all notes →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span aria-hidden="true">$ </span>exit 0</p>
+      <p>Hand-written HTML, CSS and a small script. No framework, no analytics, no CDN.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

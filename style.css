@@ -13,7 +13,9 @@
 }
 
 :root {
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+    "Noto Sans CJK JP", Meiryo, monospace;
 
   --bg: #080b0f;
   --bg-elev: #0c1117;
@@ -553,6 +555,10 @@ h1 {
 .tbl td:nth-child(2) { color: var(--fg); white-space: nowrap; }
 .tbl tr:hover td { background: var(--bg-elev); }
 
+/* Prose tables: the second column is not a fixed-width identifier, so let it size itself. */
+.tbl--prose th:nth-child(2), .tbl--prose td:nth-child(2) { width: auto; }
+.tbl--prose td:nth-child(2) { white-space: normal; padding-right: 32px; }
+
 .twocol {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -645,6 +651,124 @@ h1 {
 }
 .notes p:last-child { font-size: 13.5px; color: var(--dim); }
 
+/* ── writing: notes index and posts ───────────────────────────────────── */
+.crumbs { font-size: 12px; color: var(--faint); margin: 0 0 22px; }
+.crumbs a { color: var(--dim); }
+.crumbs a:hover { color: var(--green); }
+
+.post-hero { padding: clamp(30px, 5vw, 56px) 0 clamp(18px, 3vw, 30px); }
+.post-hero h1 {
+  font-size: clamp(1.85rem, 4.2vw, 2.65rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  max-width: 30ch;
+}
+.post-hero .hero__lead { font-size: 15px; }
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--faint);
+}
+.post-meta b { color: var(--dim); font-weight: 500; }
+
+.postlist { list-style: none; margin-left: 56px; border-top: 1px solid var(--line); }
+.postlist li { border-bottom: 1px solid var(--line-soft); }
+.postlist a {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 2px 20px;
+  padding: 22px 0;
+  align-items: baseline;
+}
+.postlist .postlist__k {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+.postlist h2 { font-size: 16.5px; letter-spacing: -0.01em; }
+.postlist a:hover h2 { color: var(--green); }
+.postlist p { font-size: 13px; color: var(--dim); margin: 7px 0 0; max-width: 76ch; }
+.postlist .postlist__m { font-size: 11px; color: var(--faint); margin-top: 8px; }
+
+.sm {
+  margin: 0;
+  max-width: 68ch;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: var(--dim);
+  white-space: pre;
+  overflow-x: auto;
+}
+.sm .st { color: var(--fg-strong); }
+.sm .aman { color: var(--green); }
+.sm .waspada { color: var(--amber); }
+.sm .bahaya { color: var(--red); }
+.sm .fault { color: var(--cyan); }
+.sm .arrow { color: var(--faint); }
+
+.limits {
+  margin: 26px 0 0 56px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-elev);
+}
+.limits__k {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.limits p { font-size: 13px; color: var(--dim); margin: 0; max-width: 76ch; }
+.limits b { color: var(--fg); font-weight: 500; }
+
+/* Interlinear subtitle sample: one column per Japanese word. */
+.sample {
+  margin: 0;
+  max-width: 78ch;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+.sample__row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
+.sample__w { display: flex; flex-direction: column; gap: 3px; }
+.sample__ja { font-size: 17px; line-height: 1.3; color: var(--fg-strong); }
+.sample__gl { font-size: 10.5px; color: var(--green); white-space: nowrap; }
+.sample__en {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+.postfoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin: 40px 0 0 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--faint);
+}
+.postfoot a { color: var(--dim); }
+.postfoot a:hover { color: var(--green); }
+
 /* ── contact ──────────────────────────────────────────────────────────── */
 .contact { list-style: none; border-top: 1px solid var(--line); margin-left: 56px; }
 .contact li {
@@ -720,13 +844,17 @@ h1 {
   .nav a span { display: none; }
   .theme { margin-left: auto; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .prose, .svc-list, .tbl-wrap, .twocol, .cards, .audit, .notes, .contact, .aside {
+  .prose, .svc-list, .tbl-wrap, .twocol, .cards, .audit, .notes, .contact, .aside,
+  .postlist, .limits, .postfoot {
     margin-left: 0;
   }
   .sec__head { grid-template-columns: 28px minmax(0, 1fr); gap: 8px; }
   .contact li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
   .contact__k { grid-column: 1 / -1; }
   .contact__note { display: none; }
+  .sm { font-size: 11px; padding: 14px 14px; }
+  .postlist a { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .postlist .postlist__k { padding-top: 0; }
   h1 { letter-spacing: -0.04em; }
   .console__out { font-size: 12px; padding: 14px 14px 10px; }
   .console__form { padding: 9px 14px 11px; gap: 8px; }

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>LSAU — a slope alarm that does not claim to predict | yukisan.tech</title>
+  <meta name="description" content="ESP32 slope alarm for a road cutting in Agam, West Sumatra: three-level latched state machine, ADC1-only analog, 14 host-sim test cases, Rp171,000 in parts — and the four claims it deliberately does not make.">
+  <meta name="author" content="Yusuf Aiva Yuki">
+  <meta name="theme-color" content="#080b0f">
+  <link rel="canonical" href="https://yukisan.tech/notes/lsau.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LSAU — a slope alarm that does not claim to predict">
+  <meta property="og:description" content="Post-onset by design: an ESP32 alarm for cleanup crews during the afterslide window. Three-level latch, host-tested firmware, Rp171,000 in parts.">
+  <meta property="og:url" content="https://yukisan.tech/notes/lsau.html">
+  <meta property="og:site_name" content="yukisan.tech">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Runs before first paint: an explicit choice wins, otherwise follow the device. */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("yuki:theme"); } catch (e) { /* private mode */ }
+      if (theme !== "light" && theme !== "dark") {
+        var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)");
+        theme = mq && mq.matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f6f5f1" : "#080b0f");
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css">
+  <noscript><style>.theme { display: none !important; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a class="brand" href="/" aria-label="Yusuf Aiva Yuki — home">
+        <span class="brand__prompt" aria-hidden="true">yuki@homelab</span><span class="brand__path">:~$</span><span class="brand__cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="/#about"><span aria-hidden="true">~/</span>about</a>
+        <a href="/#services"><span aria-hidden="true">~/</span>services</a>
+        <a href="/#guests"><span aria-hidden="true">~/</span>guests</a>
+        <a href="/#hardware"><span aria-hidden="true">~/</span>hardware</a>
+        <a href="/notes/"><span aria-hidden="true">~/</span>notes</a>
+        <a href="/#contact"><span aria-hidden="true">~/</span>contact</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Toggle colour theme, currently dark">
+        <span class="theme__key" aria-hidden="true">theme</span>
+        <span class="theme__value" id="theme-value">dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="post-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/notes/">notes</a> / lsau</p>
+        <p class="eyebrow"><span class="eyebrow__sign" aria-hidden="true">$</span> cat notes/lsau.md</p>
+        <h1>LandSlide Alert Unit: a slope alarm that does not claim to predict</h1>
+        <p class="hero__lead">
+          A three-level slope alarm for a road cutting on the Sungai Landia provincial road in Agam,
+          West Sumatra — the one that slid in November 2026. An ESP32 watches soil moisture, rain
+          and tilt, and drives an alarm that stays on until a person resets it.
+        </p>
+        <p class="post-meta">
+          <span><b>course</b> AZK1EAB3 Pengantar Rekayasa dan Desain</span>
+          <span><b>team</b> five</span>
+          <span><b>parts</b> Rp171,000 actual</span>
+          <span><b>tested</b> 14/14 host-sim cases</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── the site ─────────────────────────────────────────────────────── -->
+    <section class="sec" id="site" aria-labelledby="site-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">01</span>
+          <div>
+            <h2 id="site-h">the site</h2>
+            <p class="sec__lead">Why the useful claim here is smaller than “early warning”.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            The first slide closed the provincial road. While crews were clearing it, an afterslide
+            around 10:00 stopped the excavator work, and cleanup only resumed the next day. The
+            people at risk in that second event were not drivers at 40 km/h — they were standing
+            exactly where the next slide lands, for hours, next to heavy equipment.
+          </p>
+          <p>
+            That is the requirement this build answers: <em>is this cutting moving right now, and
+            does everyone nearby know before it comes down again?</em> A tilt sensor cannot answer
+            that before the first failure, so the unit does not pretend to. It watches the slope it
+            is bolted to, latches an alarm when the slope moves, and keeps it latched while people
+            work underneath.
+          </p>
+          <p>
+            A regional weather warning cannot tell you this either. It can say the regency is under
+            a rainfall advisory; it cannot say that this particular twelve metres of cutting is
+            saturated right now.
+          </p>
+        </div>
+
+        <div class="limits" id="limit">
+          <p class="limits__k">what it does not claim</p>
+          <p>
+            <b>Post-onset by design.</b> By the time the slope has moved 10° from its installed
+            attitude, failure has already started. This is a secondary-slide guard for crews and
+            residents during the afterslide window — not a predictor and not a highway-speed driver
+            warning. That sentence sits in the requirements section of the report, not in a
+            footnote, because a reviewer will find it anyway.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── the alarm ────────────────────────────────────────────────────── -->
+    <section class="sec" id="alarm" aria-labelledby="alarm-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">02</span>
+          <div>
+            <h2 id="alarm-h">the alarm</h2>
+            <p class="sec__lead">Three levels, one latch, and a fault state that never reads as clear.</p>
+          </div>
+        </div>
+
+        <pre class="sm" aria-label="States and transitions"><span class="st">BOOT</span> <span class="arrow">→</span> <span class="st">SELF-TEST</span> <span class="arrow">→</span> <span class="aman">AMAN</span>
+
+<span class="aman">AMAN</span>    <span class="arrow">→</span> <span class="waspada">WASPADA</span>
+  soil ≥ 70 % and rain within 15 s
+
+<span class="waspada">WASPADA</span> <span class="arrow">→</span> <span class="bahaya">BAHAYA</span>
+  tilt ≥ 10° from boot attitude, 3×250 ms
+  → latched, only a 3 s press clears it
+
+<span class="waspada">WASPADA</span> <span class="arrow">→</span> <span class="aman">AMAN</span>
+  soil &lt; 65 % for 5 s, no rain for 15 s
+  <span class="arrow">(hysteresis, or it chatters)</span>
+
+<span class="bahaya">BAHAYA</span>
+  a short press mutes the buzzer 60 s
+  the latch and the red lamp stay
+
+<span class="fault">FAULT</span>
+  any sensor out of range, or unchanged
+  by 3 mV for 5 min → 7 Hz blink
+  never blanks a latched <span class="bahaya">BAHAYA</span></pre>
+
+        <div class="cards" style="margin-top:22px">
+          <article class="card">
+            <h3>latency, with the arithmetic</h3>
+            <p>
+              <code>(N−1)·Ts + processing</code>. Three samples at 250 ms is 0.5 s, plus one sample
+              of loop latency: <b>0.75 s</b> worst case for the tilt alarm, against a 1.0 s spec.
+              WASPADA adds the rain board’s 2 s sampling period and lands at <b>2.02 s</b> against a
+              3 s spec. A 500 ms tick put the tilt case exactly on its limit, which is why the loop
+              runs at 250 ms.
+            </p>
+          </article>
+          <article class="card">
+            <h3>mute is not clear</h3>
+            <p>
+              The buzzer is loud enough to be unbearable in a classroom for an afternoon, so a short
+              press silences it for 60 s. The latch, the red lamp and the state do not move. Only a
+              deliberate 3 s press returns the unit to AMAN, because the person who declares the
+              slope safe should be a person who meant to.
+            </p>
+          </article>
+          <article class="card">
+            <h3>a dead sensor is a fault, not “fine”</h3>
+            <p>
+              A disconnected ADC pin on a floating input reads noise, and noise can look like dry
+              soil. So an out-of-range reading, or one that has not moved by 3 mV in five minutes,
+              raises FAULT and blinks differently — while a latched BAHAYA keeps its own pattern, so
+              a dead sensor can never hide a slope that is already moving.
+            </p>
+          </article>
+          <article class="card">
+            <h3>the network is a mirror, not a dependency</h3>
+            <p>
+              The unit serves its own WPA2 access point and a monitoring page with 20 minutes of
+              history, so a phone can watch it without an account or a cloud. The web server runs in
+              its own task on core 0; pulling the plug on Wi-Fi changes nothing about the alarm loop.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── the board ────────────────────────────────────────────────────── -->
+    <section class="sec" id="board" aria-labelledby="board-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">03</span>
+          <div>
+            <h2 id="board-h">the board</h2>
+            <p class="sec__lead">Three constraints that decided the pinout before any code existed.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Pin assignment on the ESP32 DevKit V1</caption>
+            <thead>
+              <tr><th scope="col">gpio</th><th scope="col">signal</th><th scope="col">note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>34</td><td>soil probe</td><td>capacitive v2.0 on ADC1 — 2033 mV dry, 1255 mV saturated</td></tr>
+              <tr><td>32</td><td>rain analog</td><td>FC-37 on ADC1; board power-gated on GPIO13, 200 ms every 2 s</td></tr>
+              <tr><td>21 / 22</td><td>MPU6050</td><td>I²C at 400 kHz, AD0 tied to GND, addressed 0x68</td></tr>
+              <tr><td>25 / 26 / 27</td><td>LEDs</td><td>digital only — these are ADC2 pins, which is the point</td></tr>
+              <tr><td>14</td><td>buzzer</td><td>driven straight from the pin; no transistor branch in this revision</td></tr>
+              <tr><td>4</td><td>button</td><td><code>INPUT_PULLUP</code>, active low — mute and latch reset</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose" style="margin-top:26px">
+          <p>
+            <b>ADC2 dies when Wi-Fi starts.</b> Every analog channel sits on ADC1 (GPIO 32–39), even
+            though two digital outputs would have been more convenient on the other pins. This is the
+            failure that passes on the bench and dies at the demo, so the constraint went into the
+            pin table instead of the postmortem. Readings use
+            <code>analogReadMilliVolts()</code> rather than raw counts, because the raw scale is
+            non-linear and differs per chip.
+          </p>
+          <p>
+            <b>Tilt is relative to the boot attitude.</b> The MPU is not mounted level on a mock
+            slope, so the firmware captures the gravity vector for two seconds at power-on and
+            compares against that. Power the unit up with the slope at rest; a 10° move from there is
+            the alarm. The alternative was shimming the sensor until the number looked right.
+          </p>
+          <p>
+            <b>The rain board is switched, not polled.</b> It is powered from a GPIO for 200 ms every
+            two seconds: those boards corrode and drift when left wet and energised, and the gate
+            saves the current. It is also where the 2.02 s WASPADA figure comes from — a real number
+            instead of “under two seconds” that the persistence filter would contradict.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── verification ─────────────────────────────────────────────────── -->
+    <section class="sec" id="verified" aria-labelledby="verified-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">04</span>
+          <div>
+            <h2 id="verified-h">verification</h2>
+            <p class="sec__lead">The real <code>loop()</code>, compiled on a PC against stubs, before any part was bought.</p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            <code>firmware/test/sim_main.cpp</code> includes the actual <code>lsau.ino</code> and
+            replaces Arduino, Wire and the watchdog with stubs: a fake clock, a fake MPU6050 register
+            file, fake ADC voltages. Tests step time by hand and assert on the state machine. That
+            made threshold and hysteresis bugs visible in an afternoon instead of at 2 a.m. before a
+            deadline — and it is why the latency numbers above exist at all.
+          </p>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:22px">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Host-simulation results for the current firmware</caption>
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">check</th><th scope="col">result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>boot settles in AMAN, MPU6050 found on I²C</td><td>pass</td></tr>
+              <tr><td>02</td><td>WASPADA after soil + rain</td><td>2.02 s (spec ≤ 3 s)</td></tr>
+              <tr><td>03</td><td>BAHAYA after tilt ≥ 10°</td><td>0.75 s (spec ≤ 1.0 s)</td></tr>
+              <tr><td>04</td><td>BAHAYA stays latched after the tilt clears</td><td>pass</td></tr>
+              <tr><td>05</td><td>short press mutes, does not clear</td><td>pass</td></tr>
+              <tr><td>06</td><td>3 s press clears the latch → AMAN</td><td>pass</td></tr>
+              <tr><td>07</td><td>buzzer driven while BAHAYA</td><td>pass</td></tr>
+              <tr><td>08</td><td>disconnected probe → fault, visible pattern</td><td>pass</td></tr>
+              <tr><td>09</td><td>fault does not blank a latched BAHAYA lamp</td><td>pass</td></tr>
+              <tr><td>10</td><td>WASPADA does not drop before the rain hold expires</td><td>pass</td></tr>
+              <tr><td>11</td><td>WASPADA → AMAN after the drying window</td><td>pass</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="aside">
+          14/14 on the last run, with the fault and latch cases folded into single rows above. What
+          the simulation cannot prove: real threshold values, sound pressure, splash resistance, and
+          how actual soil behaves. Those are bench tests — the bench numbers are not in this write-up
+          yet, and pretending otherwise would be the exact thing this project is about not doing.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── deviations ───────────────────────────────────────────────────── -->
+    <section class="sec" id="gap" aria-labelledby="gap-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">05</span>
+          <div>
+            <h2 id="gap-h">what the build does not do</h2>
+            <p class="sec__lead">The design document is revision A, the firmware is revision C. Each gap costs something.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Design revision A against the build as delivered</caption>
+            <thead>
+              <tr><th scope="col">—</th><th scope="col">designed</th><th scope="col">built</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>two soil probes, gradient logic</td><td>one probe — a gradient needs two probes 10 cm apart and a slope deep enough to matter</td></tr>
+              <tr><td>2</td><td>battery, solar panel, TP4056 charger</td><td>USB-tethered, no cell; a power bank covers the demo</td></tr>
+              <tr><td>3</td><td>rail divider on GPIO39, <code>F_VBAT</code></td><td>none — the rail is checked with a USB power meter by hand</td></tr>
+              <tr><td>4</td><td>SW-520D + 2N7000 branch: alarm works with the MCU dead</td><td>dropped, parts not bought — <b>a dead controller is silent, and the report says so</b></td></tr>
+              <tr><td>5</td><td>MQTT heartbeat to my Home Assistant</td><td>local access point and web page, no broker</td></tr>
+              <tr><td>6</td><td>absolute 15° tilt</td><td>10° from the boot attitude, because the MPU is not mounted level</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose" style="margin-top:26px">
+          <p>
+            Row 4 is the one that matters. An alarm whose only path to the buzzer runs through the
+            microcontroller fails exactly when it is needed: when the unit has been hit or buried.
+            The fix is five thousand rupiah of parts — a vibration switch through a transistor,
+            straight to the buzzer, no code in the path — and it did not happen, so the honest line
+            in the report is that this revision is silent if the controller dies. A silent alarm
+            mistaken for an all-clear is the worst failure mode an alarm can have; it is written down
+            rather than parked under “future work”.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── cost ─────────────────────────────────────────────────────────── -->
+    <section class="sec" id="cost" aria-labelledby="cost-h">
+      <div class="wrap">
+        <div class="sec__head">
+          <span class="sec__index" aria-hidden="true">06</span>
+          <div>
+            <h2 id="cost-h">cost</h2>
+            <p class="sec__lead">Receipts, not estimates. The ceiling was Rp1,000,000 for the team.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--prose">
+            <caption class="sr-only">Actual spend on the unit</caption>
+            <thead>
+              <tr><th scope="col">rp</th><th scope="col">part</th><th scope="col">why this one</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>75,000</td><td>ESP32 DevKit V1</td><td>Wi-Fi is needed for the monitor page; ADC1 has enough channels</td></tr>
+              <tr><td>35,000</td><td>MPU6050 GY-521</td><td>tilt and vibration from one I²C part</td></tr>
+              <tr><td>15,000</td><td>capacitive soil probe v2.0</td><td>no exposed electrodes sitting in damp soil for weeks</td></tr>
+              <tr><td>13,500</td><td>FC-37 rain board</td><td>analog out, and cheap enough to treat as a consumable</td></tr>
+              <tr><td>12,000</td><td>traffic-light LED module</td><td>three states, one part, no resistor maths on a Friday night</td></tr>
+              <tr><td>11,000</td><td>jumper cables</td><td></td></tr>
+              <tr><td>6,000</td><td>push button module</td><td>mute and latch reset</td></tr>
+              <tr><td>3,500</td><td>active buzzer</td><td>drives from the pin directly</td></tr>
+              <tr><td>0</td><td>enclosure</td><td>reused box and ice-cream sticks already in the house</td></tr>
+              <tr><td>171,000</td><td>total, as built</td><td>under the ceiling by Rp829,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="aside">
+          The enclosure and the mock slope were built by the group; firmware, electronics,
+          calibration and this documentation are mine. Coursework for AZK1EAB3 at Telkom University,
+          published after presentation. The repository stays private until the remaining bench
+          numbers and the report are revised — source available on request.
+        </p>
+
+        <nav class="postfoot" aria-label="More notes">
+          <a href="/notes/">← all notes</a>
+          <a href="/notes/kotoba.html">next: kotoba — subtitles split per word →</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p><span aria-hidden="true">$ </span>exit 0</p>
+      <p>Hand-written HTML, CSS and a small script. No framework, no analytics, no CDN.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
