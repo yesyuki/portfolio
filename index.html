@@ -15,7 +15,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yusuf Aiva Yuki — homelab, networking, embedded">
-  <meta property="og:description" content="One Proxmox node, ten guests, two cameras, and services the house depends on. Self-taught infrastructure with the receipts.">
+  <meta property="og:description" content="One Proxmox node, eight guests, two cameras, and services the house depends on. Self-taught infrastructure with the receipts.">
   <meta property="og:url" content="https://yukisan.tech/">
   <meta property="og:site_name" content="yukisan.tech">
   <meta name="twitter:card" content="summary">
@@ -93,7 +93,7 @@
           <h1>Yusuf<br>Aiva Yuki</h1>
           <p class="hero__lead">
             Computer engineering student in Bandung who runs the infrastructure he learns on:
-            one Proxmox node, ten guests, a hardened router, and small services people in this
+            one Proxmox node, eight guests, a hardened router, and small services people in this
             house actually use.
           </p>
           <p class="hero__sub">
@@ -120,15 +120,14 @@
           </div>
           <div class="win__body">
             <pre class="tree" aria-label="Guest list on pve-01"><span class="g">pve-01</span>
-|- <span class="n">100</span> home-assistant
-|- <span class="n">101</span> frigate
-|- <span class="n">102</span> immich
+|- <span class="n">100</span> mediaserver
+|- <span class="n">101</span> immich
+|- <span class="n">102</span> frigate
 |- <span class="n">103</span> nginx-proxy-manager
-|- <span class="n">104</span> pixelfed
-`- <span class="d">+5 more</span></pre>
+`- <span class="d">+4 more</span></pre>
             <dl class="kv">
               <div><dt>os</dt><dd>Proxmox VE · Debian</dd></div>
-              <div><dt>shape</dt><dd>1 node · 10 guests · 2 cams</dd></div>
+              <div><dt>shape</dt><dd>1 node · 8 guests · 2 cams</dd></div>
               <div><dt>locale</dt><dd>Jakarta / Bandung</dd></div>
               <div><dt>now</dt><dd>Kotoba — a JP-subtitle reader</dd></div>
             </dl>
@@ -321,7 +320,7 @@
           <span class="sec__index" aria-hidden="true">03</span>
           <div>
             <h2 id="guests-h">guests</h2>
-            <p class="sec__lead">One Proxmox node, ten guests. The ones that do real work:</p>
+            <p class="sec__lead">One Proxmox node, eight guests. What each one does:</p>
           </div>
         </div>
 
@@ -332,15 +331,14 @@
               <tr><th scope="col">id</th><th scope="col">guest</th><th scope="col">what it does</th></tr>
             </thead>
             <tbody>
-              <tr><td>100</td><td>home-assistant</td><td>OS VM — two ACs, two cameras, per-person dashboards</td></tr>
-              <tr><td>101</td><td>frigate</td><td>NVR — 30 days continuous, 2 cams, CPU detection by choice</td></tr>
-              <tr><td>102</td><td>immich</td><td>photo library, phone uploads, no cloud</td></tr>
+              <tr><td>100</td><td>mediaserver</td><td>the household’s films and series</td></tr>
+              <tr><td>101</td><td>immich</td><td>photo library, phone uploads, no cloud</td></tr>
+              <tr><td>102</td><td>frigate</td><td>NVR — 30 days continuous, 2 cams, CPU detection by choice</td></tr>
               <tr><td>103</td><td>nginx-proxy-manager</td><td>one place for hostnames and certificates</td></tr>
-              <tr><td>104</td><td>pixelfed</td><td>self-hosted photo feed</td></tr>
-              <tr><td>105</td><td>bookorbit</td><td>book and document shelf</td></tr>
-              <tr><td>106</td><td>myspeed</td><td>internet speed history — to argue with the ISP with data</td></tr>
-              <tr><td>107</td><td>pufferpanel</td><td>game server control</td></tr>
-              <tr><td>108</td><td>media</td><td>the household’s films and series</td></tr>
+              <tr><td>106</td><td>pufferpanel</td><td>game server control</td></tr>
+              <tr><td>108</td><td>hermesagent</td><td>agent host — runs Hermes and the user units above</td></tr>
+              <tr><td>109</td><td>printbox</td><td>Shopee invoices to a Bluetooth thermal printer — stopped</td></tr>
+              <tr><td>200</td><td>home-assistant</td><td>OS VM — two ACs, two cameras, per-person dashboards</td></tr>
             </tbody>
           </table>
         </div>

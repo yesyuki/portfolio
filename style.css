@@ -31,6 +31,7 @@
   --amber: #e2b341;
   --red: #ff7b72;
   --cyan: #5ad1d8;
+  --on-green: #05130a;
   --selection: rgba(110, 231, 138, 0.22);
 
   --wrap: 1100px;
@@ -53,6 +54,7 @@
   --amber: #8a5f00;
   --red: #b42318;
   --cyan: #0d6b73;
+  --on-green: #fffefb;
   --selection: rgba(21, 113, 58, 0.16);
 }
 
@@ -74,6 +76,7 @@
     --amber: #8a5f00;
     --red: #b42318;
     --cyan: #0d6b73;
+    --on-green: #fffefb;
     --selection: rgba(21, 113, 58, 0.16);
     color-scheme: light;
   }
@@ -157,10 +160,10 @@ code {
 
 .skip {
   position: absolute; left: 12px; top: -60px; z-index: 20;
-  background: var(--green); color: #04120a; padding: 8px 14px;
+  background: var(--green); color: var(--on-green); padding: 8px 14px;
   border-radius: 4px; font-size: 13px;
 }
-.skip:focus { top: 12px; color: #04120a; }
+.skip:focus { top: 12px; color: var(--on-green); }
 
 /* ── top bar ──────────────────────────────────────────────────────────── */
 .bar {
@@ -301,10 +304,10 @@ h1 {
 .btn--primary {
   background: var(--green);
   border-color: var(--green);
-  color: #05130a;
+  color: var(--on-green);
   font-weight: 600;
 }
-.btn--primary:hover { background: var(--green); color: #05130a; filter: brightness(1.08); }
+.btn--primary:hover { background: var(--green); color: var(--on-green); filter: brightness(1.08); }
 
 .facts {
   display: grid;

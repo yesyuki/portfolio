@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>The homelab, and the four things that were wrong | yukisan.tech</title>
-  <meta name="description" content="One Proxmox node, ten guests, a hardened router — and the four security findings that came out of testing it instead of trusting it: Frigate auth, Home Assistant permissions, Proxmox tokens, ISP DNS.">
+  <meta name="description" content="One Proxmox node, eight guests, a hardened router — and the four security findings that came out of testing it instead of trusting it: Frigate auth, Home Assistant permissions, Proxmox tokens, ISP DNS.">
   <meta name="author" content="Yusuf Aiva Yuki">
   <meta name="theme-color" content="#080b0f">
   <link rel="canonical" href="https://yukisan.tech/notes/homelab.html">
@@ -65,13 +65,13 @@
         <p class="eyebrow"><span class="eyebrow__sign" aria-hidden="true">$</span> cat notes/homelab.md</p>
         <h1>The homelab, and the four things that were wrong</h1>
         <p class="hero__lead">
-          One Proxmox node, ten guests, two cameras, and a router I can explain line by line. The
+          One Proxmox node, eight guests, two cameras, and a router I can explain line by line. The
           services are not the interesting part — the interesting part is what I found when I stopped
           trusting my own configuration and started testing it from another machine.
         </p>
         <p class="post-meta">
           <span><b>platform</b> Proxmox VE, Debian, systemd</span>
-          <span><b>guests</b> 10</span>
+          <span><b>guests</b> 8</span>
           <span><b>network</b> OpenWrt, VLAN-segmented</span>
           <span><b>since</b> before university</span>
         </p>
@@ -96,14 +96,13 @@
             </thead>
             <tbody>
               <tr><td>vm</td><td>home-assistant</td><td>two ACs, two cameras, a dashboard per person</td></tr>
-              <tr><td>ct</td><td>frigate</td><td>NVR: 30 days continuous, 14 days of motion, 2 cameras</td></tr>
+              <tr><td>ct</td><td>mediaserver</td><td>the household’s films and series</td></tr>
               <tr><td>ct</td><td>immich</td><td>photo library, phone uploads, nothing in a cloud</td></tr>
+              <tr><td>ct</td><td>frigate</td><td>NVR: 30 days continuous, 14 days of motion, 2 cameras</td></tr>
               <tr><td>ct</td><td>nginx-proxy-manager</td><td>one place for hostnames and certificates</td></tr>
-              <tr><td>ct</td><td>media</td><td>the household’s films and series</td></tr>
-              <tr><td>ct</td><td>pixelfed</td><td>a photo feed I host myself</td></tr>
-              <tr><td>ct</td><td>bookorbit</td><td>book and document shelf</td></tr>
-              <tr><td>ct</td><td>myspeed</td><td>internet speed history — to argue with the ISP with data</td></tr>
               <tr><td>ct</td><td>pufferpanel</td><td>game server control</td></tr>
+              <tr><td>ct</td><td>hermesagent</td><td>agent host — the user units below run here</td></tr>
+              <tr><td>ct</td><td>printbox</td><td>Shopee invoices to a Bluetooth thermal printer (stopped)</td></tr>
               <tr><td>unit</td><td>portal, stockroom, kotoba</td><td>small Python services as systemd <em>user</em> units</td></tr>
             </tbody>
           </table>

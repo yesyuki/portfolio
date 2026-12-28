@@ -15,7 +15,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yusuf Aiva Yuki — homelab, jaringan, embedded">
-  <meta property="og:description" content="Satu node Proxmox, sepuluh guest, dua kamera, dan layanan yang bergantung pada rumah ini. Infrastruktur belajar sendiri, dengan buktinya.">
+  <meta property="og:description" content="Satu node Proxmox, delapan guest, dua kamera, dan layanan yang bergantung pada rumah ini. Infrastruktur belajar sendiri, dengan buktinya.">
   <meta property="og:url" content="https://yukisan.tech/id/">
   <meta property="og:site_name" content="yukisan.tech">
   <meta property="og:locale" content="id_ID">
@@ -76,7 +76,7 @@
           <h1>Yusuf<br>Aiva Yuki</h1>
           <p class="hero__lead">
             Mahasiswa Teknik Komputer di Bandung yang menjalankan sendiri infrastruktur yang ia
-            pelajari: satu node Proxmox, sepuluh guest, router yang dikeraskan, dan beberapa layanan
+            pelajari: satu node Proxmox, delapan guest, router yang dikeraskan, dan beberapa layanan
             kecil yang benar-benar dipakai orang di rumah ini.
           </p>
           <p class="hero__sub">
@@ -104,15 +104,14 @@
           </div>
           <div class="win__body">
             <pre class="tree" aria-label="Daftar guest di pve-01"><span class="g">pve-01</span>
-|- <span class="n">100</span> home-assistant
-|- <span class="n">101</span> frigate
-|- <span class="n">102</span> immich
+|- <span class="n">100</span> mediaserver
+|- <span class="n">101</span> immich
+|- <span class="n">102</span> frigate
 |- <span class="n">103</span> nginx-proxy-manager
-|- <span class="n">104</span> pixelfed
-`- <span class="d">+5 lainnya</span></pre>
+`- <span class="d">+4 lainnya</span></pre>
             <dl class="kv">
               <div><dt>os</dt><dd>Proxmox VE · Debian</dd></div>
-              <div><dt>bentuk</dt><dd>1 node · 10 guest · 2 kamera</dd></div>
+              <div><dt>bentuk</dt><dd>1 node · 8 guest · 2 kamera</dd></div>
               <div><dt>lokasi</dt><dd>Jakarta / Bandung</dd></div>
               <div><dt>sekarang</dt><dd>Kotoba — pembaca subtitle JP</dd></div>
             </dl>
@@ -297,7 +296,7 @@
           <span class="sec__index" aria-hidden="true">03</span>
           <div>
             <h2 id="tamu-h">tamu</h2>
-            <p class="sec__lead">Satu node Proxmox, sepuluh guest. Yang benar-benar bekerja:</p>
+            <p class="sec__lead">Satu node Proxmox, delapan guest. Tugas masing-masing:</p>
           </div>
         </div>
 
@@ -308,15 +307,14 @@
               <tr><th scope="col">id</th><th scope="col">guest</th><th scope="col">tugasnya</th></tr>
             </thead>
             <tbody>
-              <tr><td>100</td><td>home-assistant</td><td>VM OS — dua AC, dua kamera, dasbor per orang</td></tr>
-              <tr><td>101</td><td>frigate</td><td>NVR — 30 hari rekaman terus-menerus, 2 kamera, deteksi di CPU secara sadar</td></tr>
-              <tr><td>102</td><td>immich</td><td>perpustakaan foto, unggahan dari HP, tanpa cloud</td></tr>
+              <tr><td>100</td><td>mediaserver</td><td>film dan serial untuk rumah</td></tr>
+              <tr><td>101</td><td>immich</td><td>perpustakaan foto, unggahan dari HP, tanpa cloud</td></tr>
+              <tr><td>102</td><td>frigate</td><td>NVR — 30 hari rekaman terus-menerus, 2 kamera, deteksi di CPU secara sadar</td></tr>
               <tr><td>103</td><td>nginx-proxy-manager</td><td>satu tempat untuk hostname dan sertifikat</td></tr>
-              <tr><td>104</td><td>pixelfed</td><td>feed foto yang saya host sendiri</td></tr>
-              <tr><td>105</td><td>bookorbit</td><td>rak buku dan dokumen</td></tr>
-              <tr><td>106</td><td>myspeed</td><td>riwayat kecepatan internet — supaya bisa berdebat dengan ISP pakai data</td></tr>
-              <tr><td>107</td><td>pufferpanel</td><td>kendali server game</td></tr>
-              <tr><td>108</td><td>media</td><td>film dan serial untuk rumah</td></tr>
+              <tr><td>106</td><td>pufferpanel</td><td>kendali server game</td></tr>
+              <tr><td>108</td><td>hermesagent</td><td>host agen — Hermes dan user unit di atas berjalan di sini</td></tr>
+              <tr><td>109</td><td>printbox</td><td>invoice Shopee ke printer termal Bluetooth — mati</td></tr>
+              <tr><td>200</td><td>home-assistant</td><td>VM OS — dua AC, dua kamera, dasbor per orang</td></tr>
             </tbody>
           </table>
         </div>
