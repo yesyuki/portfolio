@@ -576,6 +576,8 @@ h1 {
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--bg-elev);
@@ -587,7 +589,7 @@ h1 {
 .card li { padding-left: 16px; position: relative; }
 .card li::before { content: "›"; position: absolute; left: 0; color: var(--green); }
 .card b { color: var(--fg); font-weight: 500; }
-.card__meta { font-size: 11px; color: var(--faint); margin: 14px 0 0; }
+.card__meta { font-size: 11px; color: var(--faint); margin: auto 0 0; padding-top: 14px; }
 .card__meta a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
 .card__kicker { font-size: 11px; color: var(--green); margin-bottom: 8px; }
 
@@ -850,6 +852,9 @@ h1 {
   .bar__inner { min-height: 50px; }
   .nav { order: 3; width: 100%; margin-left: 0; padding-bottom: 6px; flex-wrap: wrap; gap: 6px 10px; }
   .nav a span { display: none; }
+  .nav a { padding-block: 12px; margin-block: -8px; }
+  .lang a, .theme, .console__run { position: relative; }
+  .lang a::after, .theme::after, .console__run::after { content: ""; position: absolute; inset: -8px 0; }
   .theme { margin-left: auto; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prose, .svc-list, .tbl-wrap, .twocol, .cards, .audit, .notes, .contact, .aside,
