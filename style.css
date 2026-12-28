@@ -25,7 +25,7 @@
   --fg: #dbe3ea;
   --fg-strong: #f2f6f9;
   --dim: #8b97a3;
-  --faint: #727e8a;
+  --faint: #788490;
   --green: #6ee78a;
   --green-dim: #2f6b40;
   --amber: #e2b341;
@@ -48,7 +48,7 @@
   --fg: #1b2027;
   --fg-strong: #0b0e12;
   --dim: #5c666f;
-  --faint: #646e6a;
+  --faint: #606965;
   --green: #15713a;
   --green-dim: #9cc7a8;
   --amber: #8a5f00;
@@ -70,7 +70,7 @@
     --fg: #1b2027;
     --fg-strong: #0b0e12;
     --dim: #5c666f;
-    --faint: #646e6a;
+    --faint: #606965;
     --green: #15713a;
     --green-dim: #9cc7a8;
     --amber: #8a5f00;
@@ -163,7 +163,7 @@ code {
   background: var(--green); color: var(--on-green); padding: 8px 14px;
   border-radius: 4px; font-size: 13px;
 }
-.skip:focus { top: 12px; color: var(--on-green); }
+.skip:focus, .skip:hover { top: 12px; color: var(--on-green); }
 
 /* ── top bar ──────────────────────────────────────────────────────────── */
 .bar {
@@ -320,7 +320,7 @@ h1 {
 }
 .facts div { min-width: 0; }
 .facts dt {
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--faint);
@@ -350,7 +350,7 @@ h1 {
   background: var(--faint); opacity: 0.55;
 }
 .win__dot:first-child { background: var(--green); opacity: 0.8; }
-.win__title { margin-left: 8px; font-size: 10.5px; letter-spacing: 0.08em; color: var(--faint); }
+.win__title { margin-left: 8px; font-size: 11px; letter-spacing: 0.08em; color: var(--faint); }
 
 .win__body { padding: 16px 18px; }
 .win--fetch { position: relative; }
@@ -372,7 +372,7 @@ h1 {
 }
 .tree .g { color: var(--green); }
 .tree .n { color: var(--faint); }
-.tree .d { color: var(--faint); opacity: 0.8; }
+.tree .d { color: var(--faint); }
 
 .kv { margin: 0; display: grid; gap: 7px; font-size: 12px; }
 .kv div { display: grid; grid-template-columns: 62px 1fr; gap: 10px; }
@@ -503,7 +503,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--green);
@@ -530,7 +530,7 @@ h1 {
   color: var(--dim);
 }
 .svc__body h3 {
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--faint);
@@ -557,7 +557,7 @@ h1 {
 .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tbl th {
   text-align: left;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -617,17 +617,16 @@ h1 {
   border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
   border-radius: 3px;
   padding: 1px 5px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .audit {
   margin: 16px 0 0 56px;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--green-dim);
+  border: 1px solid var(--green-dim);
   border-radius: 6px;
-  background: var(--bg-elev);
+  background: color-mix(in srgb, var(--green) 5%, var(--bg-elev));
   padding: 22px;
 }
 .audit h3 { font-size: 13px; color: var(--fg-strong); margin-bottom: 14px; }
@@ -664,7 +663,7 @@ h1 {
   border-bottom: 1px solid var(--line-soft);
 }
 .notes__k {
-  font-size: 10.5px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--green);
@@ -708,7 +707,7 @@ h1 {
   align-items: baseline;
 }
 .postlist .postlist__k {
-  font-size: 10.5px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--green);
@@ -746,7 +745,7 @@ h1 {
   background: var(--bg-elev);
 }
 .limits__k {
-  font-size: 10.5px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--amber);
@@ -767,7 +766,7 @@ h1 {
 .sample__row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
 .sample__w { display: flex; flex-direction: column; gap: 3px; }
 .sample__ja { font-size: 17px; line-height: 1.3; color: var(--fg-strong); }
-.sample__gl { font-size: 10.5px; color: var(--green); white-space: nowrap; }
+.sample__gl { font-size: 11px; color: var(--green); white-space: nowrap; }
 .sample__en {
   margin: 16px 0 0;
   padding-top: 12px;
@@ -812,7 +811,7 @@ h1 {
 
 .copy {
   font: inherit;
-  font-size: 10.5px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--faint);
